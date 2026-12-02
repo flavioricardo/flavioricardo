@@ -18,6 +18,8 @@ Site pessoal completo em um único `index.html` sem dependências de build, publ
 - **`/pbt/` (desde 2026-11-12):** protótipo pra cliente (PBT Land & Minerals, via Petree Partners) hospedado aqui por falta de login na Vercel: cópia da página Our Assets do staging da PBT com o palco interativo "eagle stage". Pasta gerada por `python -I spike/build-artifact.py` no repo `pbt-land-minerals` (`spike/dist-jen`), copiada inteira; `noindex` na página e `Disallow: /pbt/` no robots. Apagar quando o site da PBT for ao ar.
 - **`/cama-matrix-3-em-1-manual-montagem/` (desde 2026-11-16):** guia independente de montagem da Cama Matrix 3 em 1 (Tebarrot), indexável, com link de afiliado do Mercado Livre (`matt_word=flavioricardo91`). Fonte: artifact https://claude.ai/artifact/XL8FsmBzPYbhiYJsJ7BpZx, copiado inteiro (`index.html` + `img/`). Mudança no conteúdo: editar o artifact e recopiar, ou editar direto aqui — o artifact não sincroniza sozinho. Não está linkada na home.
 
+- **`/blog/` (desde 2026-12-02):** artigos como páginas HTML soltas em `blog/AAAA-MM-DD-slug/index.html`, mesma identidade visual do site (tokens e fontes copiados, tema claro/escuro lendo o mesmo `localStorage.theme`). Primeiro post: `2026-12-02-perigos-e-cuidados-no-uso-de-ia`, versão longa de um carrossel do Instagram, escrito no tom dos textos do Flávio no Conversa de Sofá (1ª pessoa, conversa, apartes entre parênteses). Ainda não existe `/blog/` índice nem link na home.
+
 ## Decisões de arquitetura
 
 - **HTML único, zero build.** Conteúdo e i18n vivem em objetos JS dentro do próprio arquivo; o Pages serve a raiz do repositório direto.
