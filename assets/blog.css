@@ -53,6 +53,7 @@ header.site {
 
 main { max-width: 720px; margin: 0 auto; padding: 48px clamp(18px, 4.5vw, 56px) 80px; }
 .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--redline); margin: 0 0 14px; }
+h1.kicker { line-height: normal; } /* blog index: the kicker is the page heading */
 h1 {
   font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 400;
   font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.02em;
