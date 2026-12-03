@@ -8,6 +8,10 @@ author: Flávio Meira
 timezone: America/Sao_Paulo
 
 permalink: /blog/:year-:month-:day-:title/
+# github-pages defaults: future posts would publish at once, and the
+# Primer theme would add an unused /assets/css/style.css.
+future: false
+theme: null
 
 plugins:
   - jekyll-feed
