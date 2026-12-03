@@ -40,6 +40,16 @@ jobs:
           test ! -e _site/README.md
           test ! -e _site/docs
           test ! -e _site/.claude
+          # Blog: the post URL is linked from Instagram and must not move.
+          post=_site/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/index.html
+          test -f "$post"
+          grep -q 'rel="canonical" href="https://fmeira.dev/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' "$post"
+          grep -q '"@type":"BlogPosting"' "$post"
+          grep -q 'IA não é cofre' _site/blog/index.html
+          grep -q 'href="/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' _site/blog/index.html
+          grep -q '<entry>' _site/feed.xml
+          grep -q 'fmeira.dev/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/' _site/sitemap.xml
+          if grep -q '/pbt/' _site/sitemap.xml; then echo "/pbt/ in sitemap"; exit 1; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
