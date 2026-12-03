@@ -20,6 +20,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # Checkout stamps every file with the build time; jekyll-sitemap uses
+      # mtime as lastmod for static pages, so set it to the last commit.
+      - name: File times from git
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
       # Repo docs and Claude config are not part of the site. Markdown is
       # only rendered from _posts/ and _drafts/; any other .md would be
       # copied raw, so drop it before the build.
