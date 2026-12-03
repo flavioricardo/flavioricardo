@@ -42,7 +42,7 @@ A tela é bem mais simples do que parece. As peças que importam são essas:
         <div class="mock-input">
           <span class="mock-ico">+<b class="pin">4</b></span>
           <span class="mock-ph"><span>Pergunte alguma coisa</span><b class="pin">1</b></span>
-          <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg><b class="pin">5</b></span>
+          <span class="mock-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg><b class="pin">5</b></span>
         </div>
       </div>
     </div>
