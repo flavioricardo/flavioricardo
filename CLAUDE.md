@@ -10,3 +10,7 @@
 - Pendência que só o Flávio fecha (pessoa, painel, ação manual) leva a marca `[humano]` e não trava trabalho novo. Pendência técnica aberta há 2+ sessões trava: resolver antes de começar outra coisa.
 - Autoria: nunca e-mail corporativo em repo pessoal (a Vercel bloqueia o deploy com erro de permissão). Local: `git config user.email flaviobazana@gmail.com`.
 <!-- END:claude-config-base -->
+
+## Regras deste projeto
+
+- **Repo público.** `STATE.md`, commits e PRs não levam infraestrutura, segurança, acesso, nome de repo privado ou detalhe interno de cliente. Isso vive no repo do próprio cliente; aqui fica só o que já aparece no site.
