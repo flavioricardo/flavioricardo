@@ -1,144 +1,24 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — Flávio Meira</title>
-<meta name="description" content="Textos do Flávio Meira sobre inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.">
-<link rel="canonical" href="https://fmeira.dev/blog/">
-<meta name="robots" content="index, follow, max-snippet:-1">
-<meta name="author" content="Flávio Meira">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="fmeira.dev">
-<meta property="og:url" content="https://fmeira.dev/blog/">
-<meta property="og:title" content="Blog — Flávio Meira">
-<meta property="og:description" content="Textos do Flávio Meira sobre inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f5f6f4">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  :root, :root[data-theme="light"] {
-    --paper: #f5f6f4; --card: #fbfcfa; --ink: #1a1d1f; --muted: #5d6461;
-    --line: #d7dbd4; --grid: rgba(26, 29, 31, .05);
-    --redline: #c03d17; --redline-ink: #ffffff; --header-bg: rgba(245, 246, 244, .85);
-    color-scheme: light;
-  }
-  :root[data-theme="dark"] {
-    --paper: #16181a; --card: #1a1d20; --ink: #e9eae6; --muted: #999f9a;
-    --line: #2c3033; --grid: rgba(233, 234, 230, .045);
-    --redline: #f0603c; --redline-ink: #16181a; --header-bg: rgba(22, 24, 26, .85);
-    color-scheme: dark;
-  }
-  body {
-    margin: 0;
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 28px 28px;
-    color: var(--ink);
-    font-family: "Archivo", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--redline); color: var(--redline-ink); }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--redline); outline-offset: 2px; }
-  .mono { font-family: "IBM Plex Mono", monospace; }
+---
+layout: default
+title: Blog
+description: Textos do Flávio Meira sobre inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.
+---
+<p class="kicker mono">Blog</p>
+<h1>Textos</h1>
+<p class="lede">Inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.</p>
 
-  .skip-link {
-    position: absolute; left: -9999px;
-    background: var(--redline); color: var(--redline-ink);
-    font-weight: 700; font-size: 13.5px; padding: 12px 18px; border-radius: 3px;
-  }
-  .skip-link:focus { position: fixed; top: 12px; left: 12px; z-index: 100; }
+<ul class="posts">
+  {%- for post in site.posts %}
+  <li>
+    <a href="{{ post.url }}">
+      <time class="mono" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.description }}</p>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
 
-  header.site {
-    position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px clamp(18px, 4.5vw, 56px);
-    background: var(--header-bg);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .brand { font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; }
-  .pill-btn {
-    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .05em;
-    background: transparent; color: var(--ink); border: 1px solid var(--line);
-    border-radius: 3px; padding: 6px 10px; cursor: pointer;
-  }
-  .pill-btn:hover { border-color: var(--redline); }
-
-  main { max-width: 720px; margin: 0 auto; padding: 48px clamp(18px, 4.5vw, 56px) 80px; }
-  .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--redline); margin: 0 0 14px; }
-  h1 {
-    font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 400;
-    font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.02em;
-    margin: 0 0 18px;
-  }
-  .lede { font-size: 20px; line-height: 1.55; color: var(--muted); margin: 0 0 40px; }
-
-  .posts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .posts li { border-bottom: 1px solid var(--line); }
-  .posts a { display: block; padding: 24px 0; text-decoration: none; }
-  .posts time { font-size: 12px; color: var(--muted); }
-  .posts h2 {
-    font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 400;
-    font-size: 24px; line-height: 1.2; letter-spacing: -.01em;
-    margin: 8px 0 10px; transition: color .15s ease;
-  }
-  .posts a:hover h2 { color: var(--redline); }
-  .posts p { font-size: 17px; line-height: 1.6; color: var(--muted); margin: 0; }
-
-  footer.post { margin-top: 48px; font-size: 15px; color: var(--muted); }
-  footer.post a { color: var(--ink); }
-</style>
-</head>
-<body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<header class="site">
-  <a class="brand" href="/">Flávio Meira</a>
-  <button class="pill-btn" id="theme" type="button">TEMA</button>
-</header>
-
-<main id="conteudo">
-  <p class="kicker mono">Blog</p>
-  <h1>Textos</h1>
-  <p class="lede">Inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.</p>
-
-  <!-- Post novo entra no topo: mais recente primeiro. -->
-  <ul class="posts">
-    <li>
-      <a href="/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/">
-        <time class="mono" datetime="2026-12-02">02/12/2026</time>
-        <h2>IA não é cofre: perigos e cuidados no uso de inteligência artificial</h2>
-        <p>O que não colar no ChatGPT e afins, como usar placeholder no lugar de dado real de cliente e por que a resposta da IA continua sendo responsabilidade sua.</p>
-      </a>
-    </li>
-  </ul>
-
-  <footer class="post">
-    <p><a href="/">← Voltar para fmeira.dev</a></p>
-  </footer>
-</main>
-
-<script>
-  (function () {
-    var btn = document.getElementById('theme');
-    var root = document.documentElement;
-    function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'CLARO' : 'ESCURO'; }
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
-    });
-  })();
-</script>
-</body>
-</html>
+<footer class="post">
+  <p><a href="/">← Voltar para fmeira.dev</a></p>
+</footer>

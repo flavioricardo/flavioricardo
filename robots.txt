@@ -30,3 +30,5 @@ Disallow: /
 
 User-agent: cohere-ai
 Disallow: /
+
+Sitemap: https://fmeira.dev/sitemap.xml

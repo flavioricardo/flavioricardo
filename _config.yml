@@ -20,3 +20,7 @@ defaults:
       path: pbt
     values:
       sitemap: false
+
+kramdown:
+  # Keep straight quotes, as in the hand-written HTML posts.
+  smart_quotes: apos,apos,quot,quot
