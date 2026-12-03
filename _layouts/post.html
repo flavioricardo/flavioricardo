@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <p class="kicker mono">Blog{% if page.category %} · {{ page.category }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="meta mono">Por {{ site.author }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d/%m/%Y' }}</time> · {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} min de leitura</p>
+
+{{ content }}
+
+  <footer class="post">
+    {% if page.note %}{{ page.note | markdownify }}{% endif %}
+    <p><a href="/blog/">← Todos os textos</a> · <a href="/">fmeira.dev</a></p>
+  </footer>
+</article>

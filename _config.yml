@@ -1,0 +1,29 @@
+# Jekyll only renders the blog (_posts, _layouts, blog/index.html). Files
+# without front matter (home, /pbt/, the bed guide) are copied as-is.
+title: Flávio Meira
+description: Textos do Flávio Meira sobre inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.
+url: https://fmeira.dev
+lang: pt-BR
+author: Flávio Meira
+timezone: America/Sao_Paulo
+
+permalink: /blog/:year-:month-:day-:title/
+# github-pages defaults: future posts would publish at once, and the
+# Primer theme would add an unused /assets/css/style.css.
+future: false
+theme: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  # Client prototype: noindex, kept out of the sitemap.
+  - scope:
+      path: pbt
+    values:
+      sitemap: false
+
+kramdown:
+  # Keep straight quotes, as in the hand-written HTML posts.
+  smart_quotes: apos,apos,quot,quot

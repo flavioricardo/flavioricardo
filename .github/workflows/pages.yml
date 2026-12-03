@@ -3,36 +3,108 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
+  # PRs only build and check; deploy runs on main.
+  pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Checkout stamps every file with the build time; jekyll-sitemap uses
+      # mtime as lastmod for static pages, so set it to the last commit.
+      - name: File times from git
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
+      # Repo docs and Claude config are not part of the site. Markdown is
+      # only rendered from _posts/ and _drafts/; any other .md would be
+      # copied raw, so drop it before the build.
+      - name: Drop non-site files
+        run: |
+          rm -rf .claude
+          find . -name '*.md' -not -path './.git/*' -not -path './_posts/*' -not -path './_drafts/*' -delete
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check site
+        run: |
+          set -e
+          # Every tracked file outside the Jekyll inputs ships byte for byte
+          # (Jekyll drops _/. paths and runs Liquid on front matter).
+          git -c core.quotepath=off ls-files \
+            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_layouts/|_config\.yml$|blog/index\.html$)|\.md$' \
+            | while IFS= read -r f; do cmp "$f" "_site/$f"; done
+          # No post dated after today is published.
+          today=$(TZ=America/Sao_Paulo date +%F)
+          for d in _site/blog/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/; do
+            [ -e "$d" ] || continue
+            day=$(basename "$d" | cut -c1-10)
+            if [[ "$day" > "$today" ]]; then echo "future post published: $d"; exit 1; fi
+          done
+          test ! -e _site/STATE.md
+          test ! -e _site/CLAUDE.md
+          test ! -e _site/README.md
+          test ! -e _site/docs
+          test ! -e _site/.claude
+          test ! -e _site/assets/css/style.css
+          # Blog: the post URL is linked from Instagram and must not move.
+          post=_site/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/index.html
+          test -f "$post"
+          grep -q 'rel="canonical" href="https://fmeira.dev/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' "$post"
+          grep -q '"@type":"BlogPosting"' "$post"
+          grep -q 'IA não é cofre' _site/blog/index.html
+          grep -q 'href="/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' _site/blog/index.html
+          grep -q '<entry>' _site/feed.xml
+          grep -q 'fmeira.dev/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/' _site/sitemap.xml
+          if grep -q '/pbt/' _site/sitemap.xml; then echo "/pbt/ in sitemap"; exit 1; fi
+          # Head matches the hand-written pages it replaced.
+          grep -q '<title>IA não é cofre: perigos e cuidados no uso de inteligência artificial — Flávio Meira</title>' "$post"
+          grep -q '<meta property="og:site_name" content="fmeira.dev">' "$post"
+          grep -q '"inLanguage":"pt-BR"' "$post"
+          grep -q '"publisher":{"@id":"https://fmeira.dev/#author"}' "$post"
+          grep -q '<title>Blog — Flávio Meira</title>' _site/blog/index.html
+          # Sitemap lastmod of static pages is their last commit, not the build.
+          python3 - <<'PY'
+          import re, subprocess, sys
+          from datetime import datetime
+          xml = open("_site/sitemap.xml", encoding="utf-8").read()
+          for path in ["index.html", "cama-matrix-3-em-1-manual-montagem/index.html"]:
+              url = "https://fmeira.dev/" + path.removesuffix("index.html")
+              m = re.search(r"<loc>%s</loc>\s*<lastmod>([^<]+)</lastmod>" % re.escape(url), xml)
+              want = subprocess.check_output(["git", "log", "-1", "--format=%cI", "--", path], text=True).strip()
+              got = m and m.group(1)
+              if not got or datetime.fromisoformat(got) != datetime.fromisoformat(want):
+                  sys.exit(f"sitemap lastmod {url}: {got} != last commit {want}")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      # Repo docs and Claude config are not part of the site. No build step
-      # renders Markdown, so no .md file is ever a page.
-      - name: Drop non-site files
-        run: |
-          rm -rf .claude
-          find . -name '*.md' -not -path './.git/*' -delete
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
