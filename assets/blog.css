@@ -152,6 +152,34 @@ article .chat .chat-lbl { font-size: 11px; letter-spacing: .05em; text-transform
 .bubble.me { align-self: flex-end; max-width: 92%; background: var(--wire); border-bottom-right-radius: 3px; }
 .bubble.ai { align-self: flex-start; padding: 4px 0 0; }
 .bubble .opt { display: block; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+/* Image request: attachment chip and a hatched frame standing in for the generated picture. */
+.att { display: block; width: fit-content; margin-bottom: 6px; padding: 2px 7px; border: 1px solid var(--wire2); border-radius: 3px; background: var(--card); font-size: 11px; color: var(--muted); }
+.bubble.ai.img { align-self: stretch; padding: 2px 0 0; }
+.gen {
+  display: grid; place-items: center; width: 100%; max-width: 220px; padding: 12px;
+  border: 1px solid var(--wire2); border-radius: 4px; text-align: center;
+  background: repeating-linear-gradient(135deg, var(--wire) 0 1px, transparent 1px 9px);
+}
+.gen.sq { aspect-ratio: 1; }
+.gen.port { aspect-ratio: 4 / 5; }
+.gen span { background: var(--card); padding: 5px 8px; border-radius: 3px; font: 400 11px/1.5 "IBM Plex Mono", monospace; color: var(--muted); }
+/* Aspect ratios drawn to scale: every box sits on the same baseline. */
+.ratios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ratio { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ratio-box { height: 96px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.ratio i { display: block; border: 1px solid var(--wire2); border-radius: 4px; background: var(--card); }
+.ratio .r11 { width: 96px; height: 96px; }
+.ratio .r45 { width: 77px; height: 96px; }
+.ratio .r916 { width: 54px; height: 96px; }
+.ratio .r169 { width: min(100%, 128px); aspect-ratio: 16 / 9; }
+.ratio b { margin-top: 4px; font: 400 13px "IBM Plex Mono", monospace; color: var(--redline); }
+.ratio span { font-size: 12px; line-height: 1.4; color: var(--muted); }
+/* Annotated prompt: each highlighted part carries the pin of its list item. */
+.prompt { border: 1px solid var(--line); border-radius: 6px; background: var(--card); padding: 16px 18px; }
+article .prompt p { margin: 0; font-size: 15px; line-height: 2; }
+article .prompt .prompt-lbl { margin-bottom: 6px; font-size: 11px; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.prompt .part { background: var(--wire); border-radius: 3px; padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.prompt .pin { margin-left: 3px; vertical-align: 1px; }
 @media (max-width: 600px) {
   .chat-cols { grid-template-columns: 1fr; }
   .mock-body { grid-template-columns: 120px minmax(0, 1fr); }
@@ -159,4 +187,6 @@ article .chat .chat-lbl { font-size: 11px; letter-spacing: .05em; text-transform
   .mock-input { gap: 4px; padding: 6px 8px; }
   .pin { margin-left: 4px; }
   .mock-hello { font-size: 15px; }
+  .ratios { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .prompt { padding: 14px; }
 }
