@@ -64,6 +64,8 @@ jobs:
           test -f "$post"
           grep -q 'rel="canonical" href="https://fmeira.dev/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' "$post"
           grep -q '"@type":"BlogPosting"' "$post"
+          # Stylesheet URL changes every build, so browsers never keep a stale blog.css.
+          grep -q 'href="/assets/blog.css?v=[0-9]' "$post"
           grep -q 'IA não é cofre' _site/blog/index.html
           grep -q 'href="/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/"' _site/blog/index.html
           grep -q '<entry>' _site/feed.xml
