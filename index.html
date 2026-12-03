@@ -106,7 +106,7 @@
     .brand-rev { display: none; }
     nav.site { width: 100%; justify-content: space-between; gap: 8px; }
   }
-  @media (max-width: 480px) { .navlink--work { display: none; } }
+  @media (max-width: 480px) { .navlink--work, .navlink--blog { display: none; } }
   @media (max-width: 400px) { .navlink--about { display: none; } }
   .pill-btn {
     font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .05em;
@@ -500,6 +500,7 @@
     <a href="#about" class="navlink navlink--about" data-t="nav_about"></a>
     <a href="#experience" class="navlink" data-t="nav_exp"></a>
     <a href="#contact" class="navlink" data-t="nav_contact"></a>
+    <a href="/blog/" class="navlink navlink--blog">Blog</a>
     <button id="lang-toggle" class="pill-btn" type="button"></button>
     <button id="theme-toggle" class="pill-btn" type="button" aria-label="theme"></button>
   </nav>
@@ -578,7 +579,7 @@
 
 <footer class="site">
   <span>© 2026 Flávio Meira · <span data-t="footer_note"></span></span>
-  <a href="https://github.com/flavioricardo" target="_blank" rel="noopener">github.com/flavioricardo ↗</a>
+  <span><a href="/blog/">blog</a> · <a href="https://github.com/flavioricardo" target="_blank" rel="noopener">github.com/flavioricardo ↗</a></span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
