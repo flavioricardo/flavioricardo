@@ -25,6 +25,12 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Repo docs and Claude config are not part of the site. No build step
+      # renders Markdown, so no .md file is ever a page.
+      - name: Drop non-site files
+        run: |
+          rm -rf .claude
+          find . -name '*.md' -not -path './.git/*' -delete
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
