@@ -16,7 +16,6 @@ theme: null
 plugins:
   - jekyll-feed
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 defaults:
   # Client prototype: noindex, kept out of the sitemap.

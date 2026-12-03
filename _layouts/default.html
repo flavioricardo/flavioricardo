@@ -3,9 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+{%- assign is_post = false %}{% if page.collection == "posts" %}{% assign is_post = true %}{% endif %}
+{%- capture full_title %}{{ page.title }} — {{ site.author }}{% endcapture %}
+{%- assign url = page.url | absolute_url %}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ url }}">
 <meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="author" content="{{ site.author }}">
+<meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="fmeira.dev">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{% if is_post %}{{ page.title | escape }}{% else %}{{ full_title | escape }}{% endif %}">
+<meta property="og:description" content="{{ page.description | escape }}">
+{%- if is_post %}
+<meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f5f6f4">
+{%- if is_post %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"pt-BR","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ url }}","author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"publisher":{"@id":"https://fmeira.dev/#author"}{% if page.keywords %},"keywords":{{ page.keywords | jsonify }}{% endif %}}
+</script>
+{%- endif %}
 {% feed_meta %}
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

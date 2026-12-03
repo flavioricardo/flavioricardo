@@ -3,6 +3,7 @@ layout: post
 title: "IA não é cofre: perigos e cuidados no uso de inteligência artificial"
 description: "O que não colar no ChatGPT e afins, como usar placeholder no lugar de dado real de cliente e por que a resposta da IA continua sendo responsabilidade sua."
 category: Inteligência artificial
+keywords: inteligência artificial, segurança de dados, LGPD, ChatGPT, placeholder, pequenos negócios, venda pelo WhatsApp
 note: "Esse texto nasceu de um [carrossel no meu Instagram](https://www.instagram.com/p/DgdUIDImmAS/). Lá eu falo de IA sem complicar, pra quem vende, atende e não tem tempo a perder: [@flavioricardo91](https://www.instagram.com/flavioricardo91/)."
 ---
 
