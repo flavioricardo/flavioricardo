@@ -478,6 +478,10 @@
   footer.site span, footer.site a { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--muted); }
   footer.site a { transition: color .15s ease; }
   footer.site a:hover { color: var(--redline); }
+  footer.site .legal {
+    flex-basis: 100%; margin: 0; font-style: normal;
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; line-height: 1.6; color: var(--muted);
+  }
 
   /* ---------- motion ---------- */
   @media (prefers-reduced-motion: reduce) {
@@ -580,6 +584,7 @@
 <footer class="site">
   <span>© 2026 Flávio Meira · <span data-t="footer_note"></span></span>
   <span><a href="/blog/">blog</a> · <a href="https://github.com/flavioricardo" target="_blank" rel="noopener">github.com/flavioricardo ↗</a></span>
+  <address class="legal">FLAVIO MEIRA DESENVOLVIMENTO DE SOFTWARE LTDA · CNPJ 61.304.336/0001-32 · Rua Júlia Nunes Guerra, 180, apto 701, Luxemburgo, Belo Horizonte, MG, 30380-400</address>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
