@@ -29,7 +29,7 @@ h1 { font-family: "Archivo Black", sans-serif; font-weight: 400; line-height: 1.
 p { font-size: 40px; line-height: 1.3; font-weight: 500; color: #5d6461; max-width: 24em; text-wrap: balance; }
 </style>
 <div class="top"><span>Flávio Meira</span><span class="mono">fmeira.dev</span></div>
-<div class="mid"><h1 style="font-size:SIZEpx">HEAD</h1><div class="dim"></div><p>SUB</p></div>"""
+<div class="mid"><h1 style="font-size:@@size@@px">@@head@@</h1><div class="dim"></div><p>@@sub@@</p></div>"""
 
 
 def meta(page, prop):
@@ -53,8 +53,8 @@ def main(site, out):
             size = 116 if len(head) <= 16 else 92 if len(head) <= 30 else 72
             src = pathlib.Path(tmp, "page.html")
             src.write_text(
-                TEMPLATE.replace("SIZE", str(size)).replace("HEAD", html.escape(head))
-                .replace("SUB", html.escape(sub[:1].upper() + sub[1:])), encoding="utf-8")
+                TEMPLATE.replace("@@size@@", str(size)).replace("@@head@@", html.escape(head))
+                .replace("@@sub@@", html.escape(sub[:1].upper() + sub[1:])), encoding="utf-8")
             png = pathlib.Path(out, image[len(PREFIX):]).resolve()
             subprocess.run(
                 [chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",

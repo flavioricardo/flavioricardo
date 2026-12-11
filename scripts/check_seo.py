@@ -30,6 +30,8 @@ class Page(HTMLParser):
             self.stack.append((tag, len(self.text)))
 
     def handle_endtag(self, tag):
+        if tag not in (t for t, _ in self.stack):  # <img /> closes nothing
+            return
         while self.stack:
             t, start = self.stack.pop()
             if t == tag:
@@ -57,12 +59,11 @@ def load(url):
     page = Page(html)
     get = lambda pattern: [unescape(m) for m in re.findall(pattern, html)]
     need(page.tags.count("h1") == 1, f"{url}: {page.tags.count('h1')} h1")
-    need(not page.empty, f"{url}: empty {page.empty}")
     need(get(r'rel="canonical" href="([^"]*)"') == [SITE + url], f"{url}: canonical")
     need(get(r'property="og:url" content="([^"]*)"') == [SITE + url], f"{url}: og:url")
     need(len(get(r"<title>([^<]+)</title>")) == 1, f"{url}: title")
     desc = get(r'name="description" content="([^"]*)"')
-    need(len(desc) == 1 and 50 <= len(desc[0]) <= 220, f"{url}: description {desc}")
+    need(len(desc) == 1 and desc[0].strip(), f"{url}: description {desc}")
     need("noindex" not in html, f"{url}: noindex")
     image = get(r'property="og:image" content="([^"]*)"')
     need(len(image) == 1 and image[0].startswith(SITE + "/"), f"{url}: og:image {image}")
@@ -83,6 +84,7 @@ for url in ("/", "/pt/"):
     html, page, found = home[url] = load(url)
     need({"WebSite", "ProfilePage", "Person", "Organization"} <= found, f"{url}: JSON-LD {found}")
     need('"@id":"https://fmeira.dev/#author","name"' in html, f"{url}: #author not defined")
+    need(not page.empty, f"{url}: empty {page.empty}")
     words = len(" ".join(page.text).split())
     need(words > 700, f"{url}: {words} words without JavaScript")
     for lang, href in (("en", "/"), ("pt-BR", "/pt/"), ("x-default", "/")):

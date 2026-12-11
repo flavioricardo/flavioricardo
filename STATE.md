@@ -1,16 +1,15 @@
 # STATE — Portfólio (flavioricardo/flavioricardo)
 
-**Última sessão:** 2026-11-16 (sessão 6)
+**Última sessão:** 2026-12-10
 **No ar:** https://fmeira.dev/ — site completo restaurado (estava temporariamente fora do ar desde 2026-09-10). O domínio, o GitHub Pages e o workflow de deploy continuam ativos; o deploy acontece automaticamente ao mergear esta branch na `main`.
 
 ## Estado atual
 
-**De volta ao ar em 2026-09-11.** `index.html` restaurado a partir do commit `012b928` (o mesmo estado anterior ao placeholder), via `git checkout 012b928 -- index.html`. Tudo abaixo descreve o site completo.
-
-Site pessoal completo em um único `index.html` sem dependências de build, publicado no GitHub Pages via `.github/workflows/pages.yml` (deploy automático a cada push na `main`). 12 PRs mesclados na sessão 1, último deploy verde (run #13, commit `9e15878`).
+Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll, deploy automático a cada push na `main`).
 
 - **Conteúdo:** hero, 4 cases comerciais (iFood Order Manager, Magalu e-commerce, Ascensus 401(k), Conductor AISP + Bricks), 8 soluções sob medida (Movva Mais, Cardápio Zap, Agenda Fácil, Claru, Storyline — ex-Trajeto, agora em storyline.fmeira.dev —, Pelota, e dois clientes: Petree Partners e Seaside LNG), sobre, ferramentas, experiência completa com datas, contato.
-- **Bilíngue PT/EN** e **tema claro/escuro**, ambos com persistência em localStorage.
+- **Home bilíngue, texto todo no HTML:** inglês em `/`, português em `/pt/`. Conteúdo em `_data/home/{en,pt}.yml` (mesmas chaves e ordem nos dois), página em `_layouts/home.html`, CSS/JS/wireframes em `_includes/home/`. Quem já escolheu português (`localStorage.lang`) e abre `/` vai pra `/pt/`. Tema claro/escuro persiste em `localStorage.theme`.
+- **SEO e AEO automáticos:** JSON-LD, `hreflang`, "Continue lendo", `/llms.txt` e imagem de compartilhamento 1200×630 (desenhada no build por `scripts/og_images.py` a partir do título, não versionada) saem sozinhos, inclusive em post novo. Texto revisado depois de publicado: pôr `last_modified_at: AAAA-MM-DD` no front matter do post (mostra "atualizado em" e atualiza sitemap e JSON-LD). Depois do deploy o workflow avisa o IndexNow (a chave é o `.txt` na raiz, pública por natureza). `scripts/check_seo.py` barra o deploy se algo disso quebrar.
 - **Animações GSAP** (core + ScrollTrigger + DrawSVG via CDN) como progressive enhancement.
 - **Indexável desde 2026-10-27:** sem meta robots, com `<link rel="canonical">`. O `robots.txt` libera buscadores e agentes de busca de IA (OAI-SearchBot, PerplexityBot) e bloqueia só crawler de treino (GPTBot, ClaudeBot, Google-Extended, CCBot etc.).
 - **Instagram** (`@flavioricardo91`) no grid de contato. O perfil fala com público leigo (IA sem complicar), diferente do site, que fala com recrutador e cliente técnico.
@@ -22,9 +21,9 @@ Site pessoal completo em um único `index.html` sem dependências de build, publ
 
 ## Decisões de arquitetura
 
-- **Home em HTML único; Jekyll só pro blog.** Conteúdo e i18n da home vivem em objetos JS dentro do `index.html`. O `pages.yml` builda tudo com `actions/jekyll-build-pages` (em PR e na `main`, deploy só na `main`); arquivo sem front matter (home, `/pbt/`, cama) sai copiado igual. O passo `Check site` falha se a home mudar no build, se a URL do post sumir ou se doc do repo (`*.md` fora de `_posts/` e `_english/`, `.claude/`) chegar ao site. **Antes de mergear, conferir `ci` e `build` verdes**: build vermelho na `main` não derruba o site, só pula o deploy e deixa o site velho sem aviso.
+- **Home e blog em Jekyll.** O `pages.yml` builda tudo com `actions/jekyll-build-pages` (em PR e na `main`, deploy só na `main`); arquivo sem front matter (`/pbt/`, cama) sai copiado igual. O passo `Check site` falha se um desses mudar no build, se a URL do post sumir ou se doc do repo (`*.md` fora de `_posts/` e `_english/`, `.claude/`, `scripts/`) chegar ao site. Sem Ruby local: o jeito de ver o resultado antes do merge é baixar o artefato do build do PR. **Antes de mergear, conferir `ci` e `build` verdes**: build vermelho na `main` não derruba o site, só pula o deploy e deixa o site velho sem aviso.
 - **Identidade "folha de especificação":** grid de papel milimetrado, Archivo Black no display, IBM Plex Mono nas anotações, acento redline `#c03d17` / `#f0603c`. Cada produto é ilustrado por um wireframe desenhado em DOM (não imagem) da sua UI real.
-- **GSAP degrada em silêncio:** se o CDN falhar ou o usuário pedir `prefers-reduced-motion`, a página renderiza estática e completa. Os ScrollTriggers são recriados a cada troca de tema/idioma porque o render reconstrói o DOM.
+- **GSAP degrada em silêncio:** se o CDN falhar ou o usuário pedir `prefers-reduced-motion`, a página renderiza estática e completa. O hero fica escondido por CSS (`.anim`) só até o script rodar, com limite de 1,5 s.
 - **Produtos não lançados** aparecem com o domínio futuro borrado (`filter: blur`, `aria-hidden`) e o link desabilitado como SOON/EM BREVE.
 - **Fontes pelo Google Fonts** (único recurso render-blocking).
 - **Cuidado com colisão de classe nos wireframes.** As classes dos wireframes são genéricas (`.card`, `.hero`, `.item`) e vivem na mesma folha do site. `.w-serv .hero` herdou o `padding` do `.hero` da página e esticou o frame de 130px para 288px; virou `.headline`. Ao criar wireframe novo, conferir se o nome já existe na folha antes de usar.
@@ -39,8 +38,8 @@ Site pessoal completo em um único `index.html` sem dependências de build, publ
 
 ## Próximos passos (opcionais, não bloqueiam)
 
-- **Conteúdo estático no HTML** — hoje todo texto vem do JS; sem JavaScript a página é um esqueleto. Servir o EN estático e deixar o JS só trocar idioma é o refactor de resiliência que ficou de fora da auditoria.
-- **`og:image`** — o preview de link mostra título e descrição, mas sem imagem.
+- **Bloco "em resumo" no topo dos posts** — resposta curta que assistente de IA consegue citar; ficou de fora por mexer no texto do Flávio.
+- **Datas da Magalu divergentes na home** — o case diz 2024 → 2025, a experiência diz dez 2024 → set 2026 (`_data/home/*.yml`).
 - **Depoimento de cliente ou colega** (uma frase, nome e cargo) nos cases de "Trabalho em escala" — a prova social que nenhum wireframe substitui.
 
 ## Threads abertas em outros repositórios

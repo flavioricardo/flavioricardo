@@ -2,8 +2,8 @@
   'use strict';
 
   var root = document.documentElement;
-  // Still hidden means GSAP made it in time; past the limit the hero is already
-  // on screen and animating it would make it blink.
+  // Still hidden means GSAP made it in time; past the limit, animating what is
+  // already on screen would make it blink.
   var introPending = root.classList.contains('anim');
   root.classList.remove('anim');
 
@@ -24,8 +24,10 @@
 
   // The blog writes the same key; / reads it to send Portuguese readers to /pt/.
   var langLink = document.getElementById('lang-toggle');
-  langLink.addEventListener('click', function () {
-    try { localStorage.setItem('lang', langLink.hreflang === 'en' ? 'en' : 'pt'); } catch (e) {}
+  ['click', 'auxclick'].forEach(function (type) {
+    langLink.addEventListener(type, function () {
+      try { localStorage.setItem('lang', langLink.hreflang === 'en' ? 'en' : 'pt'); } catch (e) {}
+    });
   });
 
   /* ---------- motion (GSAP, progressive enhancement) ---------- */
@@ -56,6 +58,7 @@
     document.querySelectorAll('.project-frame, .pcard').forEach(function (frame) {
       var atoms = frame.querySelectorAll(FRAME_ATOMS);
       if (!atoms.length) return;
+      if (!introPending && frame.getBoundingClientRect().top < window.innerHeight) return;
       var tl = gsap.timeline({
         scrollTrigger: { trigger: frame, start: 'top 85%', once: true }
       });
