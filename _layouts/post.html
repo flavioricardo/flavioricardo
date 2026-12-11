@@ -1,16 +1,27 @@
 ---
 layout: default
 ---
-{%- assign en = false %}{% if page.lang == "en" %}{% assign en = true %}{% endif -%}
+{%- assign en = false %}{% assign home = "/pt/" %}{% assign posts = site.posts %}{% if page.lang == "en" %}{% assign en = true %}{% assign home = "/" %}{% assign posts = site.english | reverse %}{% endif -%}
+{%- comment %} Up to three others in the same language, newest first. {% endcomment -%}
+{%- assign others = posts | where_exp: "p", "p.url != page.url" -%}
 <article>
   <p class="kicker mono">Blog{% if page.category %} · {{ page.category }}{% endif %}</p>
   <h1>{{ page.title }}</h1>
-  <p class="meta mono">{% if en %}By{% else %}Por{% endif %} {{ site.author }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if en %}{{ page.date | date: '%b %-d, %Y' }}{% else %}{{ page.date | date: '%d/%m/%Y' }}{% endif %}</time> · {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} {% if en %}min read{% else %}min de leitura{% endif %}</p>
+  <p class="meta mono">{% if en %}By{% else %}Por{% endif %} {{ site.author }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if en %}{{ page.date | date: '%b %-d, %Y' }}{% else %}{{ page.date | date: '%d/%m/%Y' }}{% endif %}</time>{% if page.last_modified_at %} · {% if en %}updated <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%b %-d, %Y' }}{% else %}atualizado em <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%d/%m/%Y' }}{% endif %}</time>{% endif %} · {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} {% if en %}min read{% else %}min de leitura{% endif %}</p>
 
 {{ content }}
-
+{% if others.size > 0 %}
+  <nav class="more" aria-labelledby="more">
+    <h2 id="more">{% if en %}Keep reading{% else %}Continue lendo{% endif %}</h2>
+    <ul>
+      {%- for p in others limit: 3 %}
+      <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+{% endif %}
   <footer class="post">
     {% if page.note %}{{ page.note | markdownify }}{% endif %}
-    <p>{% if en %}<a href="/en/blog/">← All posts</a>{% else %}<a href="/blog/">← Todos os textos</a>{% endif %} · <a href="/">fmeira.dev</a></p>
+    <p>{% if en %}<a href="/en/blog/">← All posts</a>{% else %}<a href="/blog/">← Todos os textos</a>{% endif %} · <a href="{{ home }}">fmeira.dev</a></p>
   </footer>
 </article>

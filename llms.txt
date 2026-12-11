@@ -1,0 +1,49 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign en = site.data.home.en -%}
+# Flávio Meira
+
+> {{ en.meta.description }}
+
+{{ en.t.hero_sub }}
+
+{{ en.t.about_1 }}
+
+{{ en.t.about_2 }}
+
+{{ en.t.about_3 }}
+
+## Site
+
+- [Home, in English](https://fmeira.dev/)
+- [Home, in Portuguese](https://fmeira.dev/pt/)
+- [Blog, in English](https://fmeira.dev/en/blog/): artificial intelligence, technology and work, for the people who use it
+- [Blog, in Portuguese](https://fmeira.dev/blog/): the same texts, in Brazilian Portuguese
+
+## Work
+{% for p in en.featured %}
+- {{ p.title }} ({{ p.role }}): {{ p.desc }}
+{%- endfor %}
+
+## Products
+{% for p in en.products %}{% unless p.soon %}
+- [{{ p.title }}]({{ p.href }}): {{ p.desc }}
+{%- endunless %}{% endfor %}
+
+## Blog posts in English
+{% assign posts = site.english | reverse %}{% for post in posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }}
+{%- endfor %}
+
+## Blog posts in Portuguese
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }}
+{%- endfor %}
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/flavioricardo)
+- [GitHub](https://github.com/flavioricardo)
+- [Instagram](https://www.instagram.com/flavioricardo91/) (Portuguese)

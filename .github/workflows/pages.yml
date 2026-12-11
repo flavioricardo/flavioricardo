@@ -11,11 +11,17 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  # What the two home pages are made of, for their sitemap lastmod.
+  HOME_FILES: index.html pt/index.html _data/home _layouts/home.html _includes/home
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      urls: ${{ steps.urls.outputs.json }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +32,10 @@ jobs:
         run: |
           git ls-files -z | while IFS= read -r -d '' f; do
             touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
+          # Pages with front matter only get a lastmod from last_modified_at.
+          for f in index.html pt/index.html; do
+            sed -i "1a last_modified_at: $(git log -1 --format=%cI -- $HOME_FILES)" "$f"
           done
       # Repo docs and Claude config are not part of the site. Markdown is
       # only rendered from _posts/, _drafts/ and _english/; any other .md would be
@@ -38,13 +48,19 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Share images
+        run: |
+          python3 scripts/og_images.py _site "$RUNNER_TEMP/og"
+          sudo cp -r "$RUNNER_TEMP/og" _site/assets/og
+      - name: Check search metadata
+        run: python3 scripts/check_seo.py _site
       - name: Check site
         run: |
           set -e
           # Every tracked file outside the Jekyll inputs ships byte for byte
           # (Jekyll drops _/. paths and runs Liquid on front matter).
           git -c core.quotepath=off ls-files \
-            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_english/|_layouts/|_config\.yml$|(en/)?blog/index\.html$|en/feed\.xml$)|\.md$' \
+            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_english/|_layouts/|_includes/|_data/|scripts/|_config\.yml$|(pt/)?index\.html$|llms\.txt$|(en/)?blog/index\.html$|en/feed\.xml$)|\.md$' \
             | while IFS= read -r f; do cmp "$f" "_site/$f"; done
           # No post dated after today is published.
           today=$(TZ=America/Sao_Paulo date +%F)
@@ -131,19 +147,22 @@ jobs:
               if url not in pairs.values(): print(f"::warning::no English version of {url}")
           if bad: sys.exit("\n".join(bad))
           PY
-          # Sitemap lastmod of static pages is their last commit, not the build.
+          # Sitemap lastmod of these pages is their last commit, not the build.
           python3 - <<'PY'
-          import re, subprocess, sys
+          import os, re, subprocess, sys
           from datetime import datetime
           xml = open("_site/sitemap.xml", encoding="utf-8").read()
-          for path in ["index.html", "cama-matrix-3-em-1-manual-montagem/index.html"]:
+          for path in ["index.html", "pt/index.html", "cama-matrix-3-em-1-manual-montagem/index.html"]:
               url = "https://fmeira.dev/" + path.removesuffix("index.html")
               m = re.search(r"<loc>%s</loc>\s*<lastmod>([^<]+)</lastmod>" % re.escape(url), xml)
-              want = subprocess.check_output(["git", "log", "-1", "--format=%cI", "--", path], text=True).strip()
+              files = [path] if path.startswith("cama") else os.environ["HOME_FILES"].split()
+              want = subprocess.check_output(["git", "log", "-1", "--format=%cI", "--", *files], text=True).strip()
               got = m and m.group(1)
               if not got or datetime.fromisoformat(got) != datetime.fromisoformat(want):
                   sys.exit(f"sitemap lastmod {url}: {got} != last commit {want}")
           PY
+      - id: urls
+        run: echo "json=$(grep -oP '(?<=<loc>)[^<]+' _site/sitemap.xml | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -164,3 +183,15 @@ jobs:
           enablement: true
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tells Bing and the other IndexNow engines what to crawl again. The key
+      # is public by design: the engines check it at /{key}.txt. A failure here
+      # must not mark a good deploy as red.
+      - name: IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          KEY: d2878b8f0aacbdae48d5b442d9ad0464
+          URLS: ${{ needs.build.outputs.urls }}
+        run: |
+          jq -nc --arg key "$KEY" --argjson urls "$URLS" '{host: "fmeira.dev", key: $key, urlList: $urls}' \
+            | curl -fsS --retry 2 -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow

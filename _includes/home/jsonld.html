@@ -1,0 +1,9 @@
+{%- comment %} Defines the #author that every blog post points at. {% endcomment -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://fmeira.dev/#website","url":"https://fmeira.dev/","name":"fmeira.dev","alternateName":"Flávio Meira","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://fmeira.dev/#author"}},
+{"@type":"ProfilePage","@id":"{{ url }}#webpage","url":"{{ url }}","name":{{ d.meta.title | jsonify }},"description":{{ d.meta.description | jsonify }},"inLanguage":"{{ html_lang }}"{% if page.last_modified_at %},"dateModified":"{{ page.last_modified_at | date_to_xmlschema }}"{% endif %},"isPartOf":{"@id":"https://fmeira.dev/#website"},"mainEntity":{"@id":"https://fmeira.dev/#author"}},
+{"@type":"Person","@id":"https://fmeira.dev/#author","name":"Flávio Meira","url":"https://fmeira.dev/","jobTitle":{{ d.meta.job_title | jsonify }},"description":{{ d.t.hero_sub | jsonify }},"knowsLanguage":["pt-BR","en"],"knowsAbout":["Frontend engineering","React","Next.js","TypeScript","Design systems","Web accessibility","Artificial intelligence"],"sameAs":["https://github.com/flavioricardo","https://www.linkedin.com/in/flavioricardo","https://www.instagram.com/flavioricardo91/"]},
+{"@type":"Organization","@id":"https://fmeira.dev/#organization","name":"Flavio Meira Desenvolvimento de Software","legalName":"FLAVIO MEIRA DESENVOLVIMENTO DE SOFTWARE LTDA","taxID":"61.304.336/0001-32","url":"https://fmeira.dev/","founder":{"@id":"https://fmeira.dev/#author"}}
+]}
+</script>

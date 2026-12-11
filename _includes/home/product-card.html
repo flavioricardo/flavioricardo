@@ -1,0 +1,10 @@
+<div class="pcard">
+  <div class="frame-bar"><span class="sq"></span><span{% if p.soon %} class="url-blur" aria-hidden="true" data-nosnippet{% endif %}>{{ p.url | escape }}</span></div>
+  {% include home/wire/{{ p.wire }}.html %}
+  <div class="pcard-info">
+    <h3>{{ p.title | escape }}</h3>
+    <span class="pcard-kind">{{ p.kind | escape }}</span>
+    <p class="pcard-desc">{{ p.desc | escape }}</p>
+    {% if p.soon %}<span class="pcard-link soon">{{ t.soon_label | escape }}</span>{% else %}<a class="pcard-link" href="{{ p.href }}" target="_blank" rel="noopener">{{ p.linkLabel | escape }} ↗</a>{% endif %}
+  </div>
+</div>

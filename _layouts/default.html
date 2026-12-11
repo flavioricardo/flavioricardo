@@ -10,6 +10,8 @@
 {%- assign is_post = false %}{% if page.layout == "post" %}{% assign is_post = true %}{% endif %}
 {%- capture full_title %}{{ page.title }} — {{ site.author }}{% endcapture %}
 {%- assign url = page.url | absolute_url %}
+{%- capture og_image %}{% include og-image.html %}{% endcapture %}{% assign og_image = og_image | strip %}
+{%- if lang == "en" %}{% assign home = "/" %}{% assign blog_url = "/en/blog/" | absolute_url %}{% else %}{% assign home = "/pt/" %}{% assign blog_url = "/blog/" | absolute_url %}{% endif %}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <link rel="canonical" href="{{ url }}">
@@ -17,7 +19,7 @@
 <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}">
 <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt | absolute_url }}">
 {%- endif %}
-<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="{{ site.author }}">
 <meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}pt_BR{% endif %}">
@@ -27,12 +29,28 @@
 <meta property="og:description" content="{{ page.description | escape }}">
 {%- if is_post %}
 <meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
+{%- if page.last_modified_at %}
+<meta property="article:modified_time" content="{{ page.last_modified_at | date: '%Y-%m-%d' }}">
 {%- endif %}
-<meta name="twitter:card" content="summary">
+{%- endif %}
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f6f4">
+{% include head-icons.html %}
 {%- if is_post %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ lang }}","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ url }}","author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"publisher":{"@id":"https://fmeira.dev/#author"}{% if page.keywords %},"keywords":{{ page.keywords | jsonify }}{% endif %}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ lang }}","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ url }}","image":"{{ og_image }}","isPartOf":{"@id":"{{ blog_url }}#blog"},"author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"publisher":{"@id":"https://fmeira.dev/#author"}{% if page.keywords %},"keywords":{{ page.keywords | jsonify }}{% endif %}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.author | jsonify }},"item":"{{ home | absolute_url }}"},{"@type":"ListItem","position":2,"name":"Blog","item":"{{ blog_url }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }}}]}
+</script>
+{%- else %}
+{%- if lang == "en" %}{% assign listed = site.english | reverse %}{% else %}{% assign listed = site.posts %}{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","@id":"{{ url }}#blog","url":"{{ url }}","name":{{ full_title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ lang }}","publisher":{"@id":"https://fmeira.dev/#author"},"author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"blogPost":[{% for post in listed %}{"@type":"BlogPosting","headline":{{ post.title | jsonify }},"url":"{{ post.url | absolute_url }}","datePublished":"{{ post.date | date: '%Y-%m-%d' }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
 {%- endif %}
 {% if lang == "en" %}<link type="application/atom+xml" rel="alternate" href="{{ '/en/feed.xml' | absolute_url }}" title="{{ site.title | escape }}">{% else %}{% feed_meta %}{% endif %}
@@ -45,7 +63,7 @@
 <body>
 <a class="skip-link" href="#conteudo">{% if lang == 'en' %}Skip to content{% else %}Pular para o conteúdo{% endif %}</a>
 <header class="site">
-  <a class="brand" href="/">Flávio Meira</a>
+  <a class="brand" href="{{ home }}">Flávio Meira</a>
   <div class="tools">
     {%- if alt %}
     <a class="pill-btn" id="lang" href="{{ alt }}" hreflang="{{ alt_lang }}" aria-label="{% if lang == 'en' %}PT, ler em português{% else %}EN, read in English{% endif %}" lang="{{ alt_lang }}">{% if lang == 'en' %}PT{% else %}EN{% endif %}</a>
