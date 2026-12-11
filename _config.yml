@@ -13,6 +13,18 @@ permalink: /blog/:year-:month-:day-:title/
 future: false
 theme: null
 
+# English versions live in _english/, one file per post, paired to the
+# Portuguese one by `pt: /blog/...` in the front matter. A collection keeps
+# them out of site.posts, so /blog/ and /feed.xml stay Portuguese only.
+collections:
+  english:
+    output: true
+    permalink: /en/blog/:year-:month-:day-:title/
+feed:
+  collections:
+    english:
+      path: /en/feed.xml
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
@@ -23,6 +35,12 @@ defaults:
       path: pbt
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: english
+    values:
+      layout: post
+      lang: en
 
 kramdown:
   # Keep straight quotes, as in the hand-written HTML posts.

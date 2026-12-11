@@ -1,15 +1,16 @@
 ---
 layout: default
 ---
+{%- assign en = false %}{% if page.lang == "en" %}{% assign en = true %}{% endif -%}
 <article>
   <p class="kicker mono">Blog{% if page.category %} · {{ page.category }}{% endif %}</p>
   <h1>{{ page.title }}</h1>
-  <p class="meta mono">Por {{ site.author }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d/%m/%Y' }}</time> · {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} min de leitura</p>
+  <p class="meta mono">{% if en %}By{% else %}Por{% endif %} {{ site.author }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if en %}{{ page.date | date: '%b %-d, %Y' }}{% else %}{{ page.date | date: '%d/%m/%Y' }}{% endif %}</time> · {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} {% if en %}min read{% else %}min de leitura{% endif %}</p>
 
 {{ content }}
 
   <footer class="post">
     {% if page.note %}{{ page.note | markdownify }}{% endif %}
-    <p><a href="/blog/">← Todos os textos</a> · <a href="/">fmeira.dev</a></p>
+    <p>{% if en %}<a href="/en/blog/">← All posts</a>{% else %}<a href="/blog/">← Todos os textos</a>{% endif %} · <a href="/">fmeira.dev</a></p>
   </footer>
 </article>
