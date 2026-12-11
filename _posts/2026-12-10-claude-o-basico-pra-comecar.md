@@ -1,9 +1,9 @@
 ---
 layout: post
 title: "Claude sem complicação: o básico pra sair da conversa com o trabalho pronto"
-description: "O que é o Claude, o que dá pra fazer de graça e como usar arquivos, artefatos e projetos no dia a dia, explicado pra quem vende e atende, sem precisar entender de tecnologia."
+description: "O que é o Claude, o que dá pra fazer de graça e como usar arquivos, artefatos, projetos e skills no dia a dia, explicado pra quem vende e atende, sem precisar entender de tecnologia."
 category: Inteligência artificial
-keywords: Claude, Anthropic, inteligência artificial, como usar o Claude, artefatos, projetos, planilha com IA, iniciantes, pequenos negócios
+keywords: Claude, Anthropic, inteligência artificial, como usar o Claude, artefatos, projetos, skills, planilha com IA, iniciantes, pequenos negócios
 note: "Esse texto faz parte de uma série: [ChatGPT sem mistério](/blog/2026-12-03-chatgpt-o-basico-pra-comecar/), sobre o jeito de pedir, [Gemini e Nano Banana](/blog/2026-12-03-gemini-nano-banana-imagens-e-videos/), sobre imagem e vídeo, e [IA não é cofre](/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/), sobre o que não mandar pra IA. No Instagram eu falo de IA sem complicar, pra quem vende, atende e não tem tempo a perder: [@flavioricardo91](https://www.instagram.com/flavioricardo91/)."
 ---
 
@@ -101,6 +101,35 @@ No menu da esquerda, clica em **Projetos** e cria um novo (no plano grátis dá 
 
 Um aviso pra não "dar ruim": uma conversa do projeto não sabe o que você falou na outra. O que vale pra todas é o que está nos arquivos e nas instruções. Mudou o preço? Troca o arquivo.
 
+## Skills, pra ele fazer do seu jeito
+
+Se o projeto é a mesa do estagiário, a **skill** é o passo a passo que você deixa na gaveta: "orçamento aqui na loja se faz assim". É uma receita de uma tarefa, guardada com nome, que o Claude abre sozinho quando percebe que é hora de usar. Em português, você vai ver no menu como **Habilidades**.
+
+E você já viu uma funcionando sem saber. Lembra da planilha de vendas lá em cima? O Claude já vem com skills prontas pra **Excel**, **Word**, **PowerPoint** e **PDF**, e usa cada uma quando precisa. A graça é que dá pra criar a sua, e o jeito mais fácil é conversando:
+
+<figure class="mock">
+  <div class="chat-cols">
+    <div class="chat">
+      <p class="chat-lbl">Você ensina uma vez</p>
+      <p class="bubble me">Quero criar uma skill pra montar os orçamentos da minha loja de bolos. Antes, me faz as perguntas que você precisar.</p>
+      <p class="bubble ai">Combinado! Como você calcula o preço? Cobra entrega? Pede sinal pra reservar a data? Me manda também um orçamento que você já fez e gostou.</p>
+    </div>
+    <div class="chat good">
+      <p class="chat-lbl">Ele faz sempre do seu jeito</p>
+      <p class="bubble me">Orçamento pra Cliente A: bolo de cenoura, 15 fatias, com entrega.</p>
+      <p class="bubble ai"><span class="opt">Usando a skill orçamento</span>Oi! O bolo de cenoura com 15 fatias fica R$ 110, mais R$ 12 da entrega. Total de R$ 122. Pra reservar a data, peço um sinal de 50% (R$ 61). Posso anotar?</p>
+    </div>
+  </div>
+  <figcaption>Exemplo ilustrativo, com preços de mentira. Na segunda conversa, você não explicou nada e ele já sabia a regra do sinal.</figcaption>
+</figure>
+
+1. **Ensina.** Pede pra criar a skill, responde as perguntas e manda um exemplo pronto. Exemplo bom vale mais que dez explicações.
+2. **Salva.** O Claude monta a receita e você confere antes de guardar. Depois ela aparece na lista de **Habilidades**, onde dá pra ligar e desligar (o menu muda de conta pra conta: pode estar em **Personalizar**, **Plugins** ou **Explorar**).
+3. **Usa.** Abre uma conversa nova e pede o orçamento normalmente. Se ele não lembrar da skill, chama pelo nome: "usa a minha skill de orçamento".
+4. **Ajusta.** Saiu torto? Fala o que errou e pede pra atualizar a skill, senão amanhã ele erra igual.
+
+Confundiu projeto com skill? Normal, um parece mesmo com o outro. O jeito fácil de separar: **projeto é o que ele precisa saber, skill é como ele precisa fazer**. O projeto só vale nas conversas abertas ali dentro, a skill funciona em qualquer conversa. E não sai criando skill pra tudo: se você vai fazer uma vez só, pedir resolve. Agora, se você já explicou a mesma coisa três vezes, é skill.
+
 ## O fantasminha e outros cuidados
 
 Nos planos pra pessoa física, incluindo o grátis e os pagos, quem decide se as suas conversas ajudam a treinar a IA é você. O botão fica em **Configurações**, **Privacidade**, na opção **Ajude a melhorar nossos modelos de IA**. Vai lá e confere como está o seu.
@@ -113,6 +142,7 @@ E como aqui a gente manda arquivo inteiro, o cuidado dobra:
 - **Confere a conta.** Pega duas ou três linhas e soma na calculadora antes de confiar no total.
 - **Testa antes de compartilhar.** A calculadora ficou linda, mas o preço está certo? Cliente cobra o que viu na tela.
 - **Desconfia do artefato dos outros.** Se um desconhecido te mandou um link, não digita seus dados ali.
+- **Skill pronta, só de quem você confia.** Dá pra baixar skill feita por outras pessoas, mas ela pode trazer instrução escondida. Na dúvida, cria a sua.
 
 ## Afinal, qual dos três eu uso?
 
@@ -132,7 +162,7 @@ E não precisa casar com nenhum. Os três têm plano grátis, então faz o mesmo
     <li>Anexei o arquivo em vez de explicar tudo?</li>
     <li>Apaguei os dados pessoais de cliente?</li>
     <li>Disse o que eu quero receber: planilha, documento, página?</li>
-    <li>Se eu faço isso toda semana, já virou projeto?</li>
+    <li>Se eu faço isso toda semana, já virou projeto ou skill?</li>
     <li>Conferi os números antes de usar?</li>
     <li>Testei o artefato antes de mandar o link?</li>
   </ul>
