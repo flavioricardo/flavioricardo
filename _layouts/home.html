@@ -1,0 +1,203 @@
+{%- comment %} Home page, English at / and Portuguese at /pt/. All the text lives in _data/home/. {% endcomment -%}
+{%- assign d = site.data.home[page.lang] %}{% assign t = d.t -%}
+{%- assign url = page.url | absolute_url -%}
+{%- if page.lang == "pt" %}{% assign html_lang = "pt-BR" %}{% assign alt_url = "/" %}{% assign alt_lang = "en" %}{% assign blog = "/blog/" -%}
+{%- else %}{% assign html_lang = "en" %}{% assign alt_url = "/pt/" %}{% assign alt_lang = "pt-BR" %}{% assign blog = "/en/blog/" %}{% endif -%}
+{%- capture og_image %}{% include og-image.html %}{% endcapture %}{% assign og_image = og_image | strip -%}
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.meta.title | escape }}</title>
+<meta name="description" content="{{ d.meta.description | escape }}">
+<link rel="canonical" href="{{ url }}">
+<link rel="alternate" hreflang="en" href="https://fmeira.dev/">
+<link rel="alternate" hreflang="pt-BR" href="https://fmeira.dev/pt/">
+<link rel="alternate" hreflang="x-default" href="https://fmeira.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="{{ site.author }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{% if page.lang == 'pt' %}pt_BR{% else %}en_US{% endif %}">
+<meta property="og:site_name" content="fmeira.dev">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ d.meta.title | escape }}">
+<meta property="og:description" content="{{ d.meta.description | escape }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ d.meta.title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f6f4">
+{% include head-icons.html %}
+{% include home/jsonld.html %}
+<script>
+{%- if page.lang == "en" %}
+/* whoever picked Portuguese before lands on it */
+try{if(localStorage.getItem('lang')==='pt')location.replace('/pt/'+location.search+location.hash);}catch(e){}
+{%- endif %}
+try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+/* hide the hero until GSAP animates it in; never for more than 1.5 s */
+(function(c){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.add('anim');setTimeout(function(){c.remove('anim');},1500);})(document.documentElement.classList);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+{% include home/style.css %}</style>
+</head>
+<body>
+
+<a href="#top" class="skip-link">{{ t.skip | escape }}</a>
+
+<header class="site">
+  <a href="#top" class="brand">
+    <span class="brand-name">Flávio Meira</span>
+    <span class="brand-rev">FM · REV 2026</span>
+  </a>
+  <nav class="site" aria-label="{{ t.nav_label | escape }}">
+    <a href="#work" class="navlink navlink--work">{{ t.nav_work | escape }}</a>
+    <a href="#products" class="navlink">{{ t.nav_products | escape }}</a>
+    <a href="#about" class="navlink navlink--about">{{ t.nav_about | escape }}</a>
+    <a href="#experience" class="navlink">{{ t.nav_exp | escape }}</a>
+    <a href="#contact" class="navlink">{{ t.nav_contact | escape }}</a>
+    <a href="{{ blog }}" class="navlink navlink--blog">Blog</a>
+    <a id="lang-toggle" class="pill-btn" href="{{ alt_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" aria-label="{% if page.lang == 'pt' %}EN, read in English{% else %}PT, ler em português{% endif %}">{% if page.lang == "pt" %}EN{% else %}PT{% endif %}</a>
+    <button id="theme-toggle" class="pill-btn" type="button" aria-label="{{ t.theme_dark | escape }}" data-dark="{{ t.theme_dark | escape }}" data-light="{{ t.theme_light | escape }}">DARK</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="eyebrow">{{ t.eyebrow | escape }}</div>
+    <h1>{{ t.hero_head | escape }}</h1>
+    <div class="redline-dim" aria-hidden="true">
+      <span class="dline"></span>
+      <span class="dlabel">clamp(34px, 5.6vw, 74px) · Archivo Black · uppercase</span>
+    </div>
+    <p class="hero-sub">{{ t.hero_sub | escape }}</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="cta-primary"><span>{{ t.cta_primary | escape }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></a>
+      <a href="#work" class="cta-secondary">{{ t.cta_secondary | escape }}</a>
+    </div>
+    <div class="availability"><span class="dot"></span><span>{{ t.availability | escape }}</span></div>
+  </section>
+
+
+  <section id="work" class="block">
+    <div class="sec-head">
+      <div class="sec-id"><span>{{ t.sec_featured_id | escape }}</span></div>
+      <h2 class="sec-title">{{ t.sec_featured | escape }}</h2>
+    </div>
+    <div class="featured-list">
+      {%- for p in d.featured %}
+      <article class="project">
+        <div class="project-frame">
+          <div class="frame-bar"><span class="sq"></span><span>{{ p.url | escape }}</span></div>
+          {% include home/wire/{{ p.wire }}.html %}
+          <span class="callout {% if p.wire == 'pdp' %}tr{% else %}br{% endif %}" aria-hidden="true">{{ p.callout | escape }}</span>
+        </div>
+        <div class="project-info">
+          <h3>{{ p.title | escape }}</h3>
+          <div class="project-role">{{ p.role | escape }}</div>
+          <div class="project-stack">{% for s in p.stack %}<span class="stack-chip">{{ s | escape }}</span>{% endfor %}</div>
+          <p class="project-desc">{{ p.desc | escape }}</p>
+          <ul class="project-metrics">{% for m in p.metrics %}<li>{{ m | escape }}</li>{% endfor %}</ul>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="products" class="block">
+    <div class="sec-head">
+      <div class="sec-id"><span>{{ t.sec_products_id | escape }}</span></div>
+      <h2 class="sec-title">{{ t.sec_products | escape }}</h2>
+    </div>
+    <div class="products-split">
+      <div class="products-group">
+        <div class="group-label">{{ t.group_own | escape }}</div>
+        <div class="products">
+        {% for p in d.products %}{% unless p.group == "client" %}{% include home/product-card.html %}{% endunless %}{% endfor %}
+        </div>
+      </div>
+      <div class="products-group">
+        <div class="group-label">{{ t.group_client | escape }}</div>
+        <div class="products">
+        {% for p in d.products %}{% if p.group == "client" %}{% include home/product-card.html %}{% endif %}{% endfor %}
+        </div>
+      </div>
+    </div>
+    <p class="gh-line"><span>{{ t.gh_line | escape }}</span> <a href="https://github.com/flavioricardo" target="_blank" rel="noopener">github.com/flavioricardo ↗</a></p>
+  </section>
+
+  <section id="about" class="block">
+    <div class="sec-head">
+      <h2 class="sec-title">{{ t.sec_about | escape }}</h2>
+    </div>
+    <div class="about-copy">
+      <p class="lede">{{ t.about_1 | escape }}</p>
+      <p class="body">{{ t.about_2 | escape }}</p>
+      <p class="body">{{ t.about_3 | escape }}</p>
+    </div>
+    <div class="spec-block">
+      {%- for f in d.facts %}
+      <div class="spec-field"><div class="k">{{ f.k | escape }}</div><div class="v">{{ f.v | escape }}</div></div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2 class="sec-title">{{ t.sec_stack | escape }}</h2>
+    </div>
+    <div class="tools">
+      {%- for g in d.tools %}
+      <div class="tool-row"><div class="tool-label">{{ g.label | escape }}</div><div class="tool-items">{% for i in g.items %}<span class="tool-item">{{ i | escape }}</span>{% endfor %}</div></div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="experience" class="block">
+    <div class="sec-head">
+      <h2 class="sec-title">{{ t.sec_exp | escape }}</h2>
+    </div>
+    <div class="exp-list">
+      {%- for e in d.experience %}
+      <div class="exp">
+        <div class="exp-head"><div class="exp-company">{{ e.company | escape }}</div><div class="exp-period">{{ e.period | escape }}</div></div>
+        <div class="exp-role">{{ e.role | escape }}</div>
+        <ul class="exp-bullets">{% for b in e.bullets %}<li>{{ b | escape }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="exp-earlier">{{ t.exp_earlier | escape }}</p>
+    <p class="exp-links"><span>{{ t.exp_links_pre | escape }}</span> <a href="https://www.linkedin.com/in/flavioricardo/details/experience/" target="_blank" rel="noopener">{{ t.exp_links_li | escape }}</a><span>{{ t.exp_links_mid | escape }}</span><a href="https://docs.google.com/document/d/1jrMiyklF3Q1sl_J9a9qMMIJ1F589xDtPAeljDfJQ-Ic/edit?usp=sharing" target="_blank" rel="noopener">{{ t.exp_links_cv | escape }}</a>.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sec-id"><span>{{ t.sec_contact_id | escape }}</span></div>
+    <h2>{{ t.contact_head | escape }}</h2>
+    <p class="contact-sub">{{ t.contact_sub | escape }}</p>
+    <div class="signoff">
+      {%- for m in d.contacts %}
+      <a href="{{ m.href }}"{% unless m.href contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}><span class="k">{{ m.label | escape }}</span><span class="v">{{ m.value | escape }} <span class="arrow">↗</span></span></a>
+      {%- endfor %}
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <span>© 2026 Flávio Meira · <span>{{ t.footer_note | escape }}</span></span>
+  <span><a href="{{ blog }}">blog</a> · <a href="https://github.com/flavioricardo" target="_blank" rel="noopener">github.com/flavioricardo ↗</a></span>
+  <p class="legal">FLAVIO MEIRA DESENVOLVIMENTO DE SOFTWARE LTDA · CNPJ 61.304.336/0001-32</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+{% include home/script.js %}</script>
+</body>
+</html>

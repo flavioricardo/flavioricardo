@@ -1,5 +1,5 @@
-# Jekyll only renders the blog (_posts, _layouts, blog/index.html). Files
-# without front matter (home, /pbt/, the bed guide) are copied as-is.
+# Jekyll renders the home (_data/home, _layouts/home.html), the blog and
+# llms.txt. Files without front matter (/pbt/, the bed guide) are copied as-is.
 title: Flávio Meira
 description: Textos do Flávio Meira sobre inteligência artificial, tecnologia e trabalho, escritos pra quem usa, não só pra quem programa.
 url: https://fmeira.dev
@@ -21,6 +21,9 @@ collections:
   english:
     output: true
     permalink: /en/blog/:year-:month-:day-:title/
+
+exclude:
+  - scripts
 
 plugins:
   - jekyll-feed
