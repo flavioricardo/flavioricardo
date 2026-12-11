@@ -39,7 +39,6 @@ Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll
 ## Próximos passos (opcionais, não bloqueiam)
 
 - **Bloco "em resumo" no topo dos posts** — resposta curta que assistente de IA consegue citar; ficou de fora por mexer no texto do Flávio.
-- **Datas da Magalu divergentes na home** — o case diz 2024 → 2025, a experiência diz dez 2024 → set 2026 (`_data/home/*.yml`).
 - **Depoimento de cliente ou colega** (uma frase, nome e cargo) nos cases de "Trabalho em escala" — a prova social que nenhum wireframe substitui.
 
 ## Threads abertas em outros repositórios
