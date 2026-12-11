@@ -185,8 +185,21 @@ article .prompt p { margin: 0; font-size: 15px; line-height: 2; }
 article .prompt .prompt-lbl { margin-bottom: 6px; font-size: 11px; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .prompt .part { background: var(--wire); border-radius: 3px; padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prompt .pin { margin-left: 3px; vertical-align: 1px; }
+/* Chat beside an artifact: two panes, stacked on phones. */
+.mock-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mock-split .mock-lbl { margin-top: 0; }
+.split-chat, .split-art { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.split-chat { border-right: 1px solid var(--line); }
+.split-chat .bubble { margin: 0; font-size: 13px; line-height: 1.5; }
+.art-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.art-card { border: 1px solid var(--wire2); border-radius: 4px; padding: 12px 14px; }
+.art-card > b { display: block; margin-bottom: 6px; font-size: 14px; }
+.art-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.art-row.total { font-weight: 700; color: var(--redline); }
 @media (max-width: 600px) {
   .chat-cols { grid-template-columns: 1fr; }
+  .mock-split { grid-template-columns: minmax(0, 1fr); }
+  .split-chat { border-right: 0; border-bottom: 1px solid var(--line); }
   .mock-body { grid-template-columns: 120px minmax(0, 1fr); }
   .mock-main { padding: 12px 10px; }
   .mock-input { gap: 4px; padding: 6px 8px; }
