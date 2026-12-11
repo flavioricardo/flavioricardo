@@ -191,11 +191,12 @@ article .prompt .prompt-lbl { margin-bottom: 6px; font-size: 11px; line-height: 
 .split-chat, .split-art { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .split-chat { border-right: 1px solid var(--line); }
 .split-chat .bubble { margin: 0; font-size: 13px; line-height: 1.5; }
+.art-top, .split-chat .mock-lbl { min-height: 32px; } /* both pane headers share one line */
 .art-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .art-card { border: 1px solid var(--wire2); border-radius: 4px; padding: 12px 14px; }
 .art-card > b { display: block; margin-bottom: 6px; font-size: 14px; }
 .art-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
-.art-row.total { font-weight: 700; color: var(--redline); }
+.art-row.total { padding-bottom: 0; font-weight: 700; color: var(--redline); }
 @media (max-width: 600px) {
   .chat-cols { grid-template-columns: 1fr; }
   .mock-split { grid-template-columns: minmax(0, 1fr); }

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Claude sem complicação: o básico pra sair da conversa com o trabalho pronto"
-description: "O que é o Claude, o que dá pra fazer de graça e como usar arquivos, artefatos e projetos no dia a dia, explicado pra quem vende, atende e não entende nada de tecnologia."
+description: "O que é o Claude, o que dá pra fazer de graça e como usar arquivos, artefatos e projetos no dia a dia, explicado pra quem vende e atende, sem precisar entender de tecnologia."
 category: Inteligência artificial
 keywords: Claude, Anthropic, inteligência artificial, como usar o Claude, artefatos, projetos, planilha com IA, iniciantes, pequenos negócios
 note: "Esse texto faz parte de uma série: [ChatGPT sem mistério](/blog/2026-12-03-chatgpt-o-basico-pra-comecar/), sobre o jeito de pedir, [Gemini e Nano Banana](/blog/2026-12-03-gemini-nano-banana-imagens-e-videos/), sobre imagem e vídeo, e [IA não é cofre](/blog/2026-12-02-perigos-e-cuidados-no-uso-de-ia/), sobre o que não mandar pra IA. No Instagram eu falo de IA sem complicar, pra quem vende, atende e não tem tempo a perder: [@flavioricardo91](https://www.instagram.com/flavioricardo91/)."
