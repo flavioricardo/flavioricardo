@@ -63,10 +63,10 @@ E aqui está, pra mim, a parte mais divertida: a tal "pequena ferramenta". Você
         <div class="art-top"><span class="mock-lbl">Artefato<b class="pin">2</b></span><span class="mock-btn">Compartilhar<b class="pin">3</b></span></div>
         <div class="art-card">
           <b>Orçamento de bolo</b>
-          <span class="art-row"><span>15 fatias</span><span>R$ 110</span></span>
-          <span class="art-row"><span>Chocolate</span><span>R$ 18</span></span>
-          <span class="art-row"><span>Com entrega</span><span>R$ 12</span></span>
-          <span class="art-row total"><span>Total</span><span>R$ 140</span></span>
+          <span class="art-row"><span>15 fatias</span><span>R$&nbsp;110</span></span>
+          <span class="art-row"><span>Chocolate</span><span>R$&nbsp;18</span></span>
+          <span class="art-row"><span>Com entrega</span><span>R$&nbsp;12</span></span>
+          <span class="art-row total"><span>Total</span><span>R$&nbsp;140</span></span>
         </div>
       </div>
     </div>
@@ -117,7 +117,7 @@ E você já viu uma funcionando sem saber. Lembra da planilha de vendas lá em c
     <div class="chat good">
       <p class="chat-lbl">Ele faz sempre do seu jeito</p>
       <p class="bubble me">Orçamento pra Cliente A: bolo de cenoura, 15 fatias, com entrega.</p>
-      <p class="bubble ai"><span class="opt">Usando a skill orçamento</span>Oi! O bolo de cenoura com 15 fatias fica R$ 110, mais R$ 12 da entrega. Total de R$ 122. Pra reservar a data, peço um sinal de 50% (R$ 61). Posso anotar?</p>
+      <p class="bubble ai"><span class="opt">Usando a skill orçamento</span>Oi! O bolo de cenoura com 15 fatias fica R$&nbsp;110, mais R$&nbsp;12 da entrega. Total de R$&nbsp;122. Pra reservar a data, peço um sinal de 50% (R$&nbsp;61). Posso anotar?</p>
     </div>
   </div>
   <figcaption>Exemplo ilustrativo, com preços de mentira. Na segunda conversa, você não explicou nada e ele já sabia a regra do sinal.</figcaption>
