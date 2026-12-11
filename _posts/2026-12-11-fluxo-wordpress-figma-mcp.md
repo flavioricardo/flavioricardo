@@ -49,7 +49,8 @@ $id   = 42;
 $json = get_post_meta( $id, '_elementor_data', true );
 
 // Cópia antes de mexer, fora da pasta pública.
-if ( ! file_put_contents( "/backups/pagina-$id-" . time() . '.json', $json ) ) {
+$copia = "/backups/pagina-$id-" . time() . '.json';
+if ( ! file_put_contents( $copia, $json ) ) {
 	WP_CLI::error( 'Sem cópia, nada foi gravado.' );
 }
 
@@ -60,7 +61,8 @@ if ( ! is_array( $dados ) ) {
 
 // Muda só o que precisa em $dados.
 
-update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $dados ) ) );
+$json = wp_json_encode( $dados );
+update_post_meta( $id, '_elementor_data', wp_slash( $json ) );
 ```
 
 Repara em duas coisas. Na cópia, por motivos óbvios. E no `wp_slash` do fim: o `update_post_meta` tira as barras invertidas do que recebe, e JSON sem barra invertida é JSON quebrado. Sem ele a página costuma abrir em branco no editor (e aí você vai gostar de ter feito a cópia).

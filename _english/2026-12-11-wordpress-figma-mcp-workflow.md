@@ -49,7 +49,8 @@ $id   = 42;
 $json = get_post_meta( $id, '_elementor_data', true );
 
 // A copy before touching anything, outside the public folder.
-if ( ! file_put_contents( "/backups/page-$id-" . time() . '.json', $json ) ) {
+$copy = "/backups/page-$id-" . time() . '.json';
+if ( ! file_put_contents( $copy, $json ) ) {
 	WP_CLI::error( 'No copy, nothing was saved.' );
 }
 
@@ -60,7 +61,8 @@ if ( ! is_array( $data ) ) {
 
 // Change only what you need in $data.
 
-update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+$json = wp_json_encode( $data );
+update_post_meta( $id, '_elementor_data', wp_slash( $json ) );
 ```
 
 Look at two things there. The copy, for obvious reasons. And the `wp_slash` at the end: `update_post_meta` strips the backslashes from what it gets, and JSON without its backslashes is broken JSON. Without it, the page usually opens blank in the editor (and then you'll be glad you have that copy).
