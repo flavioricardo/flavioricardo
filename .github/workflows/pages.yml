@@ -44,7 +44,7 @@ jobs:
           # Every tracked file outside the Jekyll inputs ships byte for byte
           # (Jekyll drops _/. paths and runs Liquid on front matter).
           git -c core.quotepath=off ls-files \
-            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_english/|_layouts/|_config\.yml$|(en/)?blog/index\.html$)|\.md$' \
+            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_english/|_layouts/|_config\.yml$|(en/)?blog/index\.html$|en/feed\.xml$)|\.md$' \
             | while IFS= read -r f; do cmp "$f" "_site/$f"; done
           # No post dated after today is published.
           today=$(TZ=America/Sao_Paulo date +%F)
@@ -100,6 +100,8 @@ jobs:
               pairs[f"/en/blog/{os.path.basename(f)[:-3]}/"] = m.group(1)
           sitemap, feed_pt, feed_en = (read("_site/" + f) for f in ("sitemap.xml", "feed.xml", "en/feed.xml"))
           list_pt, list_en = read(page("/blog/")), read(page("/en/blog/"))
+          import xml.etree.ElementTree as ET
+          ET.fromstring(feed_en)
           need("/en/blog/" not in feed_pt, "English post in /feed.xml")
           need(site + "/blog/" not in feed_en, "Portuguese post in /en/feed.xml")
           for en, pt in pairs.items():
@@ -116,6 +118,7 @@ jobs:
               if pt == "/blog/": continue
               need('"inLanguage":"en"' in h_en, f"{en}: JSON-LD language")
               need(f'href="{en}"' in list_en and f'href="{en}"' not in list_pt, f"{en}: wrong list")
+              need(set(re.findall(r'href="(/blog/[^"]*)"', h_en)) == {pt}, f"{en}: links to a Portuguese page")
               need(site + en in feed_en, f"{en}: not in feed")
           need(len(set(pairs.values())) == len(pairs), "two English posts share one pt:")
           for f in glob.glob("_site/blog/**/index.html", recursive=True) + glob.glob("_site/en/**/*.html", recursive=True):

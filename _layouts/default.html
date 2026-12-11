@@ -48,7 +48,7 @@
   <a class="brand" href="/">Flávio Meira</a>
   <div class="tools">
     {%- if alt %}
-    <a class="pill-btn" id="lang" href="{{ alt }}" hreflang="{{ alt_lang }}" aria-label="{% if lang == 'en' %}Ler em português{% else %}Read in English{% endif %}" lang="{{ alt_lang }}">{% if lang == 'en' %}PT{% else %}EN{% endif %}</a>
+    <a class="pill-btn" id="lang" href="{{ alt }}" hreflang="{{ alt_lang }}" aria-label="{% if lang == 'en' %}PT, ler em português{% else %}EN, read in English{% endif %}" lang="{{ alt_lang }}">{% if lang == 'en' %}PT{% else %}EN{% endif %}</a>
     {%- endif %}
     <button class="pill-btn" id="theme" type="button">{% if lang == 'en' %}THEME{% else %}TEMA{% endif %}</button>
   </div>
