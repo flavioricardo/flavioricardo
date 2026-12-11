@@ -48,7 +48,9 @@ header.site {
   font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .05em;
   background: transparent; color: var(--ink); border: 1px solid var(--line);
   border-radius: 3px; padding: 6px 10px; cursor: pointer;
+  line-height: normal; text-decoration: none;
 }
+.tools { display: flex; align-items: stretch; gap: 8px; }
 .pill-btn:hover { border-color: var(--redline); }
 
 main { max-width: 720px; margin: 0 auto; padding: 48px clamp(18px, 4.5vw, 56px) 80px; }

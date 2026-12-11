@@ -1,0 +1,26 @@
+---
+layout: default
+lang: en
+title: Blog
+pt: /blog/
+description: Flávio Meira writes about artificial intelligence, technology and work, for the people who use it, not only the ones who code.
+---
+<h1 class="kicker mono">Blog</h1>
+<p class="lede">Artificial intelligence, technology and work, for the people who use it, not only the ones who code.</p>
+
+<ul class="posts">
+  {%- assign posts = site.english | reverse %}
+  {%- for post in posts %}
+  <li>
+    <a href="{{ post.url }}">
+      <time class="mono" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.description }}</p>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+
+<footer class="post">
+  <p><a href="/">← Back to fmeira.dev</a></p>
+</footer>

@@ -1,18 +1,26 @@
+{%- comment %} `lang: en` marks English pages. An English page names its Portuguese pair in `pt`; the way back is looked up here. {% endcomment -%}
+{%- if page.lang == "en" %}{% assign lang = "en" %}{% assign alt_lang = "pt-BR" %}{% assign alt = page.pt -%}
+{%- else %}{% assign lang = "pt-BR" %}{% assign alt_lang = "en" %}{% assign pair = site.english | where: "pt", page.url | first %}{% assign alt = page.en | default: pair.url -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="{{ lang }}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- assign is_post = false %}{% if page.collection == "posts" %}{% assign is_post = true %}{% endif %}
+{%- assign is_post = false %}{% if page.layout == "post" %}{% assign is_post = true %}{% endif %}
 {%- capture full_title %}{{ page.title }} — {{ site.author }}{% endcapture %}
 {%- assign url = page.url | absolute_url %}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <link rel="canonical" href="{{ url }}">
+{%- if alt %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ url }}">
+<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt | absolute_url }}">
+{%- endif %}
 <meta name="robots" content="index, follow, max-snippet:-1">
 <meta name="author" content="{{ site.author }}">
 <meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}pt_BR{% endif %}">
 <meta property="og:site_name" content="fmeira.dev">
 <meta property="og:url" content="{{ url }}">
 <meta property="og:title" content="{% if is_post %}{{ page.title | escape }}{% else %}{{ full_title | escape }}{% endif %}">
@@ -24,10 +32,10 @@
 <meta name="theme-color" content="#f5f6f4">
 {%- if is_post %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"pt-BR","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ url }}","author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"publisher":{"@id":"https://fmeira.dev/#author"}{% if page.keywords %},"keywords":{{ page.keywords | jsonify }}{% endif %}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ lang }}","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.last_modified_at | default: page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ url }}","author":{"@type":"Person","@id":"https://fmeira.dev/#author","name":{{ site.author | jsonify }},"url":"https://fmeira.dev/"},"publisher":{"@id":"https://fmeira.dev/#author"}{% if page.keywords %},"keywords":{{ page.keywords | jsonify }}{% endif %}}
 </script>
 {%- endif %}
-{% feed_meta %}
+{% if lang == "en" %}<link type="application/atom+xml" rel="alternate" href="{{ '/en/feed.xml' | absolute_url }}" title="{{ site.title | escape }}">{% else %}{% feed_meta %}{% endif %}
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,10 +43,15 @@
 <link rel="stylesheet" href="/assets/blog.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<a class="skip-link" href="#conteudo">{% if lang == 'en' %}Skip to content{% else %}Pular para o conteúdo{% endif %}</a>
 <header class="site">
   <a class="brand" href="/">Flávio Meira</a>
-  <button class="pill-btn" id="theme" type="button">TEMA</button>
+  <div class="tools">
+    {%- if alt %}
+    <a class="pill-btn" id="lang" href="{{ alt }}" hreflang="{{ alt_lang }}" aria-label="{% if lang == 'en' %}PT, ler em português{% else %}EN, read in English{% endif %}" lang="{{ alt_lang }}">{% if lang == 'en' %}PT{% else %}EN{% endif %}</a>
+    {%- endif %}
+    <button class="pill-btn" id="theme" type="button">{% if lang == 'en' %}THEME{% else %}TEMA{% endif %}</button>
+  </div>
 </header>
 
 <main id="conteudo">
@@ -53,13 +66,18 @@
   (function () {
     var btn = document.getElementById('theme');
     var root = document.documentElement;
-    function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'CLARO' : 'ESCURO'; }
+    function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? {% if lang == 'en' %}'LIGHT' : 'DARK'{% else %}'CLARO' : 'ESCURO'{% endif %}; }
     label();
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
+    });
+    // Same key the home page reads, so it opens in the language picked here.
+    var lang = document.getElementById('lang');
+    if (lang) lang.addEventListener('click', function () {
+      try { localStorage.setItem('lang', lang.hreflang === 'en' ? 'en' : 'pt'); } catch (e) {}
     });
   })();
 </script>

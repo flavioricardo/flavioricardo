@@ -28,12 +28,12 @@ jobs:
             touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
           done
       # Repo docs and Claude config are not part of the site. Markdown is
-      # only rendered from _posts/ and _drafts/; any other .md would be
+      # only rendered from _posts/, _drafts/ and _english/; any other .md would be
       # copied raw, so drop it before the build.
       - name: Drop non-site files
         run: |
           rm -rf .claude
-          find . -name '*.md' -not -path './.git/*' -not -path './_posts/*' -not -path './_drafts/*' -delete
+          find . -name '*.md' -not -path './.git/*' -not -path './_posts/*' -not -path './_drafts/*' -not -path './_english/*' -delete
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
@@ -44,7 +44,7 @@ jobs:
           # Every tracked file outside the Jekyll inputs ships byte for byte
           # (Jekyll drops _/. paths and runs Liquid on front matter).
           git -c core.quotepath=off ls-files \
-            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_layouts/|_config\.yml$|blog/index\.html$)|\.md$' \
+            | grep -vE '^(\.github/|\.claude/|_posts/|_drafts/|_english/|_layouts/|_config\.yml$|(en/)?blog/index\.html$|en/feed\.xml$)|\.md$' \
             | while IFS= read -r f; do cmp "$f" "_site/$f"; done
           # No post dated after today is published.
           today=$(TZ=America/Sao_Paulo date +%F)
@@ -52,6 +52,12 @@ jobs:
             [ -e "$d" ] || continue
             day=$(basename "$d" | cut -c1-10)
             if [[ "$day" > "$today" ]]; then echo "future post published: $d"; exit 1; fi
+          done
+          # Jekyll holds back a future English page but still lists it in the
+          # index and the feed, so refuse it: merge it on the day.
+          for f in _english/*.md; do
+            day=$(basename "$f" | cut -c1-10)
+            if [[ "$day" > "$today" ]]; then echo "future English post: $f"; exit 1; fi
           done
           test ! -e _site/STATE.md
           test ! -e _site/CLAUDE.md
@@ -77,6 +83,54 @@ jobs:
           grep -q '"inLanguage":"pt-BR"' "$post"
           grep -q '"publisher":{"@id":"https://fmeira.dev/#author"}' "$post"
           grep -q '<title>Blog — Flávio Meira</title>' _site/blog/index.html
+          # English: each page and its Portuguese pair point at each other, each
+          # list holds one language, and every internal link lands somewhere.
+          python3 - <<'PY'
+          import glob, os, re, sys
+          site = "https://fmeira.dev"
+          read = lambda p: open(p, encoding="utf-8").read()
+          page = lambda url: "_site" + url + "index.html"
+          bad = []
+          def need(ok, msg):
+              if not ok: bad.append(msg)
+          pairs = {"/en/blog/": "/blog/"}
+          for f in sorted(glob.glob("_english/*.md")):
+              m = re.search(r"^pt: (\S+)$", read(f), re.M)
+              if not m: bad.append(f"{f}: no pt:"); continue
+              pairs[f"/en/blog/{os.path.basename(f)[:-3]}/"] = m.group(1)
+          sitemap, feed_pt, feed_en = (read("_site/" + f) for f in ("sitemap.xml", "feed.xml", "en/feed.xml"))
+          list_pt, list_en = read(page("/blog/")), read(page("/en/blog/"))
+          import xml.etree.ElementTree as ET
+          ET.fromstring(feed_en)
+          need("/en/blog/" not in feed_pt, "English post in /feed.xml")
+          need(site + "/blog/" not in feed_en, "Portuguese post in /en/feed.xml")
+          for en, pt in pairs.items():
+              if not (os.path.exists(page(en)) and os.path.exists(page(pt))):
+                  bad.append(f"missing page: {en} or {pt}"); continue
+              h_en, h_pt = read(page(en)), read(page(pt))
+              need('<html lang="en"' in h_en, f"{en}: html lang")
+              need('<html lang="pt-BR"' in h_pt, f"{pt}: html lang")
+              for h, where in ((h_en, en), (h_pt, pt)):
+                  need(h.startswith("<!DOCTYPE html>"), f"{where}: doctype not first")
+                  need(f'hreflang="en" href="{site}{en}"' in h, f"{where}: hreflang en")
+                  need(f'hreflang="pt-BR" href="{site}{pt}"' in h, f"{where}: hreflang pt-BR")
+              need(f"{site}{en}</loc>" in sitemap, f"{en}: not in sitemap")
+              if pt == "/blog/": continue
+              need('"inLanguage":"en"' in h_en, f"{en}: JSON-LD language")
+              need(f'href="{en}"' in list_en and f'href="{en}"' not in list_pt, f"{en}: wrong list")
+              need(set(re.findall(r'href="(/blog/[^"]*)"', h_en)) == {pt}, f"{en}: links to a Portuguese page")
+              need(site + en in feed_en, f"{en}: not in feed")
+          need(len(set(pairs.values())) == len(pairs), "two English posts share one pt:")
+          for f in glob.glob("_site/blog/**/index.html", recursive=True) + glob.glob("_site/en/**/*.html", recursive=True):
+              for href in re.findall(r'href="(/[^"#?]*)', read(f)):
+                  if href.startswith("//"): continue
+                  target = "_site" + href + ("index.html" if href.endswith("/") else "")
+                  need(os.path.exists(target), f"{f}: dead link {href}")
+          for f in glob.glob("_site/blog/*/index.html"):
+              url = f[len("_site"):-len("index.html")].replace(os.sep, "/")
+              if url not in pairs.values(): print(f"::warning::no English version of {url}")
+          if bad: sys.exit("\n".join(bad))
+          PY
           # Sitemap lastmod of static pages is their last commit, not the build.
           python3 - <<'PY'
           import re, subprocess, sys

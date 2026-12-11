@@ -1303,6 +1303,9 @@ sec_exp: 'Experience',
     themeBtn.setAttribute('aria-label', state.lang === 'pt'
       ? (state.theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro')
       : (state.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
+    document.querySelectorAll('a[href="/blog/"], a[href="/en/blog/"]').forEach(function (a) {
+      a.href = state.lang === 'pt' ? '/blog/' : '/en/blog/';
+    });
     document.querySelector('nav.site').setAttribute('aria-label', state.lang === 'pt' ? 'Principal' : 'Primary');
     document.querySelector('meta[name="theme-color"]').setAttribute('content', state.theme === 'dark' ? '#16181a' : '#f5f6f4');
 
