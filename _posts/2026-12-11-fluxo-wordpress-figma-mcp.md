@@ -4,6 +4,7 @@ title: "Do Figma ao WordPress: meu fluxo com Elementor e MCP, do token ao cache"
 description: "Como eu trabalho entre o Figma e o WordPress com Elementor e MCP: onde cada medida mora, como gravar sem corromper a página, as armadilhas de CSS e a ordem de limpar o cache."
 category: Desenvolvimento
 keywords: WordPress, Elementor, Figma, MCP, Model Context Protocol, WP-CLI, design tokens, CSS, cache, acessibilidade, desenvolvimento web
+last_modified_at: 2026-12-15
 note: "Esse texto é pra quem desenvolve. Os sites e produtos prontos estão na [página inicial](/pt/)."
 ---
 
@@ -114,6 +115,8 @@ Essa não é a única. Outras que eu deixo anotadas:
 - **`gap` conta filho fechado.** Um item de sanfona com altura zero ainda ocupa a vez dele no espaçamento. Altura zero não é `display: none`.
 - **Vírgula não distribui.** Em `.a, .b, .c .texto`, o `.texto` só vale pro último. O sintoma clássico é o ajuste funcionar só no terceiro cartão.
 - **`transform` em elemento animado.** Se o Elementor usa `transform` pra abrir o menu, centralizar com `translate` briga com a animação. Centraliza com margem.
+
+Transformei essa lista numa skill aberta pro Claude, a [elementor-from-figma](https://github.com/flavioricardo/elementor-from-figma): ela monta a página, mede contra o layout e anota o que não bateu.
 
 ## O cache, sempre ele
 

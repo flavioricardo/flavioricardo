@@ -4,6 +4,7 @@ title: "From Figma to WordPress: my workflow with Elementor and MCP, from token 
 description: "How I work between Figma and WordPress with Elementor and MCP: where each measurement lives, how to write without corrupting the page, the CSS traps and the order to clear the cache."
 category: Development
 keywords: WordPress, Elementor, Figma, MCP, Model Context Protocol, WP-CLI, design tokens, CSS, cache, accessibility, web development
+last_modified_at: 2026-12-15
 note: "This post is for developers. The finished sites and products are on the [home page](/)."
 ---
 
@@ -114,6 +115,8 @@ It's not the only one. Others I keep written down:
 - **`gap` counts collapsed children.** An accordion item with zero height still takes its turn in the spacing. Zero height is not `display: none`.
 - **Commas don't distribute.** In `.a, .b, .c .text`, the `.text` only applies to the last one. The classic symptom is a fix that only works on the third card.
 - **`transform` on an animated element.** If Elementor uses `transform` to open the menu, centering with `translate` fights the animation. Center it with margins.
+
+I turned this list into an open source skill for Claude, [elementor-from-figma](https://github.com/flavioricardo/elementor-from-figma): it builds the page, measures it against the design and writes down what didn't match.
 
 ## The cache, always the cache
 
