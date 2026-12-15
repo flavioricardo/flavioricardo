@@ -6,7 +6,7 @@ Front-end and WordPress developer in Belo Horizonte, Brazil, with over 10 years 
 
 ## WordPress
 
-- [figma-elementor-fidelity](https://github.com/flavioricardo/figma-elementor-fidelity): an agent skill that builds Elementor pages from Figma, measures them against the design and records every deviation.
+- [elementor-from-figma](https://github.com/flavioricardo/elementor-from-figma): an agent skill that builds Elementor pages from Figma, measures them against the design and records every deviation.
 - [Botfare](https://wordpress.org/plugins/botfare-ai-bot-paywall/): a plugin that shows which bots read your site, tells real crawlers from fake ones and can charge the ones that pay through x402.
 - [From Figma to WordPress](https://fmeira.dev/en/blog/2026-12-11-wordpress-figma-mcp-workflow/): how I work with Elementor and MCP, from tokens to cache.
 
