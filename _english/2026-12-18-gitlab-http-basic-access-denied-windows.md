@@ -3,7 +3,7 @@ pt: /blog/2026-12-18-gitlab-http-basic-access-denied-windows/
 title: 'How to fix GitLab''s "HTTP Basic: Access denied" on Windows'
 description: "Typed the wrong password on clone and Git never asked again? Windows saved the bad credential. How to delete it from the UI or the terminal, and why GitLab now wants a token, not a password."
 category: Development
-keywords: GitLab, Git, Windows, HTTP Basic Access denied, Credential Manager, Git Credential Manager, personal access token, cmdkey
+keywords: GitLab, Git, Windows, HTTP Basic Access denied, Authentication failed, Credential Manager, Git Credential Manager, personal access token, cmdkey
 note: "This is a revised and updated version of a post I published on [Medium](https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-http-basic-access-denied-do-gitlab-no-windows-4b00678cb148) (in Portuguese) on Nov 26, 2018."
 ---
 
