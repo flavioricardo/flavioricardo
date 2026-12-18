@@ -50,6 +50,12 @@ The terminal is faster, and this works in both PowerShell and Command Prompt:
 cmdkey /delete:git:https://gitlab.com
 ```
 
+If it says the element was not found, use the full name shown by `cmdkey /list`:
+
+```powershell
+cmdkey /delete:LegacyGeneric:target=git:https://gitlab.com
+```
+
 If you prefer Git Bash, Git itself knows how to forget a credential:
 
 ```bash
@@ -64,9 +70,9 @@ Here's what changed. If your account has **two-factor authentication** (and it s
 
 You have two ways to sort this out.
 
-**Let the browser handle it.** With the old credential deleted, run the clone again. Git Credential Manager asks how you want to sign in, and the first option, "Web browser", opens the GitLab login in your browser. You sign in the way you always do, second factor included, and it stores the access on its own. For `gitlab.com` it works with no setup. On a company's own GitLab it needs one extra bit of configuration (the [Git Credential Manager docs](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/gitlab.md) walk through it).
+**Let the browser handle it.** With the old credential deleted, run the clone again. Git Credential Manager asks how you want to sign in, and the first option, "Web browser", opens the GitLab login in your browser. You sign in the way you always do, second factor included, and it stores the access on its own. If that question never shows up, your Git is old: update Git for Windows, which ships the newer Git Credential Manager with it. For `gitlab.com` it works with no setup. On a company's own GitLab it needs one extra bit of configuration (the [Git Credential Manager docs](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/gitlab.md) walk through it).
 
-**Create a token.** In your GitLab profile settings, look for **Personal access tokens** (the [GitLab docs](https://docs.gitlab.com/user/profile/personal_access_tokens/) show the path in the current version). Create one with the `read_repository` scope (or `write_repository`, if you're going to push) and paste the token where Git asks for the password. Treat it like a password: don't send it over chat, don't leave it in a project file, and give it an expiration date.
+**Create a token.** In your GitLab profile settings, look for **Personal access tokens** (the [GitLab docs](https://docs.gitlab.com/user/profile/personal_access_tokens/) show the path in the current version). Create a classic token with the `read_repository` scope (or `write_repository`, if you're going to push) and paste the token where Git asks for the password. If you create a fine-grained token instead, which has no scopes, give it read (or write) permission on the repository. Treat it like a password: don't send it over chat, don't leave it in a project file, and give it an expiration date.
 
 ## And if it still fails
 
