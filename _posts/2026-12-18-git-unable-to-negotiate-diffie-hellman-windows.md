@@ -63,6 +63,7 @@ Repare em três coisas:
 No **Git Bash**, dá pra acrescentar o bloco sem apagar o resto do arquivo (repara no `>>`, que adiciona no fim, em vez do `>` de 2020):
 
 ```bash
+mkdir -p ~/.ssh
 cat >> ~/.ssh/config <<'EOF'
 
 Host git.empresa.local
@@ -77,7 +78,7 @@ ssh -G git.empresa.local | grep -i kexalgorithms
 ssh -G github.com | grep -i kexalgorithms
 ```
 
-O `diffie-hellman-group14-sha1` tem que aparecer no fim da primeira linha e não aparecer na segunda.
+O `diffie-hellman-group14-sha1` tem que aparecer no fim da primeira linha e não aparecer na segunda. Pegou? Tente clonar de novo.
 
 Se é uma coisa de uma vez só (um clone e pronto), nem precisa mexer no arquivo. Dá pra passar a opção direto pro Git:
 
@@ -85,10 +86,10 @@ Se é uma coisa de uma vez só (um clone e pronto), nem precisa mexer no arquivo
 GIT_SSH_COMMAND="ssh -oKexAlgorithms=+diffie-hellman-group14-sha1" git clone git@git.empresa.local:time/projeto.git
 ```
 
-Depois disso, tente clonar de novo. Se ele reclamar de outra coisa, tipo "no matching host key type found", é o mesmo problema em outro passo da conversa (o tipo de chave do servidor) e a [mesma página do OpenSSH](https://www.openssh.com/legacy.html) mostra a opção certa pra ele.
+Se, com o algoritmo liberado, o Git reclamar de outra coisa, tipo "no matching host key type found", é o mesmo problema em outro passo da conversa (o tipo de chave do servidor) e a [mesma página do OpenSSH](https://www.openssh.com/legacy.html) mostra a opção certa pra ele.
 
 ## A solução de verdade é do outro lado
 
-Isso tudo é remendo. Um servidor que só oferece `diffie-hellman-group1-sha1` em 2026 está com o SSH desatualizado há anos, e o próprio OpenSSH diz que o melhor é atualizar o software do outro lado. Então, se o servidor é da sua empresa, vale avisar quem cuida dele. Enquanto isso, o bloco `Host` deixa você trabalhar sem enfraquecer o resto.
+Isso tudo é remendo. Um servidor que só oferece métodos `diffie-hellman` com SHA-1 em 2026 está com o SSH desatualizado há anos, e o próprio OpenSSH diz que o melhor é atualizar o software do outro lado. Então, se o servidor é da sua empresa, vale avisar quem cuida dele. Enquanto isso, o bloco `Host` deixa você trabalhar sem enfraquecer o resto.
 
 Em 2020 eu liberei o algoritmo velho pra todo mundo porque era o jeito mais rápido de voltar a trabalhar. Hoje levaria o mesmo tempo, só que com o bloco `Host`: duas linhas a mais e o resto das suas conexões continua tão seguro quanto antes. Agora é só rodar o clone de novo!

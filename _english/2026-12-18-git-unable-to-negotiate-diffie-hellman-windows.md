@@ -63,6 +63,7 @@ Notice three things:
 In **Git Bash**, you can add the block without wiping the rest of the file (note the `>>`, which appends, instead of the 2020 `>`):
 
 ```bash
+mkdir -p ~/.ssh
 cat >> ~/.ssh/config <<'EOF'
 
 Host git.company.local
@@ -77,7 +78,7 @@ ssh -G git.company.local | grep -i kexalgorithms
 ssh -G github.com | grep -i kexalgorithms
 ```
 
-`diffie-hellman-group14-sha1` should show up at the end of the first line and not at all in the second.
+`diffie-hellman-group14-sha1` should show up at the end of the first line and not at all in the second. Looks right? Try cloning again.
 
 If it's a one-off (one clone and done), you don't even need to touch the file. You can pass the option straight to Git:
 
@@ -85,10 +86,10 @@ If it's a one-off (one clone and done), you don't even need to touch the file. Y
 GIT_SSH_COMMAND="ssh -oKexAlgorithms=+diffie-hellman-group14-sha1" git clone git@git.company.local:team/project.git
 ```
 
-After that, try cloning again. If it complains about something else, like "no matching host key type found", it's the same problem at another step of the conversation (the server's key type), and the [same OpenSSH page](https://www.openssh.com/legacy.html) shows the right option for it.
+If, with the algorithm allowed, Git complains about something else, like "no matching host key type found", it's the same problem at another step of the conversation (the server's key type), and the [same OpenSSH page](https://www.openssh.com/legacy.html) shows the right option for it.
 
 ## The real fix is on the other side
 
-All of this is a patch. A server that only offers `diffie-hellman-group1-sha1` in 2026 has had an outdated SSH for years, and OpenSSH itself says the best fix is to upgrade the software on the other end. So if the server belongs to your company, let whoever runs it know. Meanwhile, the `Host` block lets you keep working without weakening everything else.
+All of this is a patch. A server that only offers SHA-1 `diffie-hellman` methods in 2026 has had an outdated SSH for years, and OpenSSH itself says the best fix is to upgrade the software on the other end. So if the server belongs to your company, let whoever runs it know. Meanwhile, the `Host` block lets you keep working without weakening everything else.
 
 In 2020 I allowed the old algorithm for everyone because it was the fastest way back to work. Today it would take me the same time, just with the `Host` block: two extra lines, and the rest of your connections stay as safe as they were. Now just run the clone again!
