@@ -1,6 +1,6 @@
 # STATE — Portfólio (flavioricardo/flavioricardo)
 
-**Última sessão:** 2026-12-10
+**Última sessão:** 2026-12-18
 **No ar:** https://fmeira.dev/ — site completo restaurado (estava temporariamente fora do ar desde 2026-09-10). O domínio, o GitHub Pages e o workflow de deploy continuam ativos; o deploy acontece automaticamente ao mergear esta branch na `main`.
 
 ## Estado atual
@@ -35,9 +35,11 @@ Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll
 ## Pendências
 
 - [ ] **[humano] Decidir quando tirar o Agenda Fácil do SOON** — https://agendafacil.fmeira.dev/. O domínio no card passou a ser `agendafacil.fmeira.dev`, que já serve landing completa (agendamento por link, lembrete no WhatsApp, sinal via Pix contra no-show) com cadastro aberto. O Flávio decidiu em 2026-09-17 manter o card como SOON mesmo assim; quando liberar, é desborrar o domínio e ligar o link. | Bloqueia: 1 dos 6 produtos não pode ser visitado por quem lê o site. | Aberta desde: 2026-07-30 (sessão 1)
+- [ ] **[humano] Linkar no Medium o texto novo do GitLab** — depois do merge, editar https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-http-basic-access-denied-do-gitlab-no-windows-4b00678cb148 e pôr no topo um link pra https://fmeira.dev/blog/2026-12-18-gitlab-http-basic-access-denied-windows/ (repetir a cada post importado). | Bloqueia: quem chega pelo Medium lê a versão de 2018. | Aberta desde: 2026-12-18
 
 ## Próximos passos (opcionais, não bloqueiam)
 
+- **Importar os 4 posts restantes do Medium**, um por PR, quando o Flávio pedir: diffie-hellman, XAMPP, servidor Node, LimeSurvey. Regras e fila em `docs/superpowers/specs/2026-12-18-importar-medium-design.md`.
 - **Bloco "em resumo" no topo dos posts** — resposta curta que assistente de IA consegue citar; ficou de fora por mexer no texto do Flávio.
 - **Depoimento de cliente ou colega** (uma frase, nome e cargo) nos cases de "Trabalho em escala" — a prova social que nenhum wireframe substitui.
 
