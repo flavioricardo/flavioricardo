@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Como resolver o "Unable to negotiate ... diffie-hellman-group" do Git no Windows'
+title: 'Como resolver o "Unable to negotiate" (diffie-hellman-group1-sha1) do Git no Windows'
 description: "O clone via SSH falha dizendo que não achou método de troca de chaves em comum? O servidor é antigo. Como liberar o algoritmo legado só pra esse servidor, sem enfraquecer todas as suas conexões."
 category: Desenvolvimento
 keywords: Git, SSH, Windows, Unable to negotiate, no matching key exchange method found, diffie-hellman-group1-sha1, diffie-hellman-group14-sha1, KexAlgorithms, ssh config, OpenSSH

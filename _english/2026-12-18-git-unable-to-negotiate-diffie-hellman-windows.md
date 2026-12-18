@@ -1,6 +1,6 @@
 ---
 pt: /blog/2026-12-18-git-unable-to-negotiate-diffie-hellman-windows/
-title: 'How to fix Git''s "Unable to negotiate ... diffie-hellman-group" on Windows'
+title: 'How to fix Git''s "Unable to negotiate" (diffie-hellman-group1-sha1) on Windows'
 description: "SSH clone fails saying there's no matching key exchange method? The server is old. How to allow the legacy algorithm for that one server only, without weakening every other connection."
 category: Development
 keywords: Git, SSH, Windows, Unable to negotiate, no matching key exchange method found, diffie-hellman-group1-sha1, diffie-hellman-group14-sha1, KexAlgorithms, ssh config, OpenSSH
