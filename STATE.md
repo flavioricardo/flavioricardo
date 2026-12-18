@@ -35,11 +35,11 @@ Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll
 ## Pendências
 
 - [ ] **[humano] Decidir quando tirar o Agenda Fácil do SOON** — https://agendafacil.fmeira.dev/. O domínio no card passou a ser `agendafacil.fmeira.dev`, que já serve landing completa (agendamento por link, lembrete no WhatsApp, sinal via Pix contra no-show) com cadastro aberto. O Flávio decidiu em 2026-09-17 manter o card como SOON mesmo assim; quando liberar, é desborrar o domínio e ligar o link. | Bloqueia: 1 dos 6 produtos não pode ser visitado por quem lê o site. | Aberta desde: 2026-07-30 (sessão 1)
-- [ ] **[humano] Linkar no Medium o texto novo do GitLab** — depois do merge, editar https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-http-basic-access-denied-do-gitlab-no-windows-4b00678cb148 e pôr no topo um link pra https://fmeira.dev/blog/2026-12-18-gitlab-http-basic-access-denied-windows/ (repetir a cada post importado). | Bloqueia: quem chega pelo Medium lê a versão de 2018. | Aberta desde: 2026-12-18
+- [ ] **[humano] Linkar no Medium os textos novos** — editar cada post do Medium e pôr no topo um link pro texto novo (repetir a cada post importado): https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-http-basic-access-denied-do-gitlab-no-windows-4b00678cb148 → https://fmeira.dev/blog/2026-12-18-gitlab-http-basic-access-denied-windows/ ; https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-unable-to-negotiate-diffie-hellman-group-do-git-no-windows-327a5bf989e7 → https://fmeira.dev/blog/2026-12-18-git-unable-to-negotiate-diffie-hellman-windows/. | Bloqueia: quem chega pelo Medium lê a versão antiga. | Aberta desde: 2026-12-18
 
 ## Próximos passos (opcionais, não bloqueiam)
 
-- **Importar os 4 posts restantes do Medium**, um por PR, quando o Flávio pedir: diffie-hellman, XAMPP, servidor Node, LimeSurvey. Regras e fila em `docs/superpowers/specs/2026-12-18-importar-medium-design.md`.
+- **Importar os 3 posts restantes do Medium**: XAMPP, servidor Node, LimeSurvey. A tarefa agendada `importar-medium-diario` publica um por dia às 9h, um por PR. Regras e fila em `docs/superpowers/specs/2026-12-18-importar-medium-design.md`.
 - **Bloco "em resumo" no topo dos posts** — resposta curta que assistente de IA consegue citar; ficou de fora por mexer no texto do Flávio.
 - **Depoimento de cliente ou colega** (uma frase, nome e cargo) nos cases de "Trabalho em escala" — a prova social que nenhum wireframe substitui.
 
