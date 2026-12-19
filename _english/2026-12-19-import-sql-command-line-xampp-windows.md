@@ -1,0 +1,87 @@
+---
+pt: /blog/2026-12-19-importar-sql-linha-de-comando-xampp-windows/
+title: "How to import a SQL file from the command line on Windows with XAMPP (and why < fails in PowerShell)"
+description: "phpMyAdmin times out on a big dump? Import it from the command line with XAMPP's mysql.exe. And if PowerShell complains about '<', here are the alternatives that work and how to keep accented characters intact with utf8mb4."
+category: Development
+keywords: XAMPP, MySQL, MariaDB, Windows, PowerShell, import SQL, dump, command line, mysql.exe, utf8mb4, phpMyAdmin, operator is reserved for future use
+note: "This is a revised and updated version of a post I published on [Medium](https://medium.com/@flavioricardo/importar-sql-via-linha-de-comando-no-windows-com-xampp-b6b926dc5a24) (in Portuguese) on Dec 6, 2018."
+---
+
+Importing a big _dump_ through **phpMyAdmin** usually ends in a timeout. From the command line it's a single line, but there's a catch that didn't exist when I wrote this in 2018: the default Windows terminal today is **PowerShell**, and there `<` simply doesn't work. This post shows the command, the catch, and what to do so your accented characters survive the trip.
+{: .lede}
+
+After going back to working on **Windows**, every day I'd run into some hurdle doing things that would be simple (or just intuitive) on **Linux**.
+
+One of them is importing a database from a _dump_ (a SQL file) from the command line, since the import often exceeds the execution time limit when done through a visual interface like **phpMyAdmin**.
+
+## The 2018 command
+
+The process is simple: just give the full path to the database client, which lives in **XAMPP**'s binaries folder:
+
+```plaintext
+C:\xampp\mysql\bin\mysql.exe -u username -p database_name < file.sql
+```
+
+Replace `username` and `database_name` with yours and pass the dump's SQL file at the end. The console asks for the password after you hit Enter (on a fresh XAMPP install the user is `root` with an empty password, so just hit Enter again).
+
+One thing changed in the meantime: XAMPP no longer ships MySQL but **MariaDB** (the current release comes with 10.11). For this use nothing changes: the program is still `mysql.exe`, in the same folder, with the same options.
+
+## The catch: `<` in PowerShell
+
+In 2018, "opening a prompt" on Windows meant **Command Prompt** (`cmd`). Today the default is PowerShell, and if you paste the command above into it, you get:
+
+```plaintext
+The '<' operator is reserved for future use.
+```
+
+PowerShell has no input redirection with `<`, neither in Windows PowerShell 5.1 nor in PowerShell 7. The command isn't wrong, it's just in the wrong terminal.
+
+There are three ways out, from the one I recommend most to the one I recommend least.
+
+### 1. Have `cmd` run the command
+
+The most direct way is to hand the whole line to Command Prompt, which understands `<`:
+
+```powershell
+cmd /c "C:\xampp\mysql\bin\mysql.exe -u root -p --default-character-set=utf8mb4 database_name < file.sql"
+```
+
+The quotes matter: they make `<` reach `cmd` instead of being read (and rejected) by PowerShell. The console still asks for the password as usual.
+
+### 2. Use the client's own `source`
+
+`mysql.exe` has a built-in command, `source`, that reads the file by itself. With the `-e` option you can run it directly, no redirection at all:
+
+```powershell
+C:\xampp\mysql\bin\mysql.exe -u root -p --default-character-set=utf8mb4 database_name -e "source C:/Users/YourUser/Downloads/file.sql"
+```
+
+Use forward slashes (`/`) in the file path, which the client accepts on Windows, and avoid folders with spaces in the name (if there are any, move the file somewhere simpler, like `C:/dumps/`). This form works the same in PowerShell, `cmd` and Git Bash.
+
+### 3. `Get-Content` with a pipe (best avoided)
+
+You'll find the "very PowerShell" version out there:
+
+```powershell
+Get-Content file.sql | C:\xampp\mysql\bin\mysql.exe -u root -p database_name
+```
+
+It works with a small file and no accented characters. Beyond that, it causes trouble: PowerShell reads the file line by line (slow on a dump of hundreds of megabytes) and, in Windows PowerShell 5.1, the one that ships with Windows, the text is passed to the program as ASCII. The result: "ação" becomes "a??o" inside the database, with no error on screen. Prefer one of the first two.
+
+And if you use **Git Bash** (which comes with Git for Windows), the original 2018 command works as is, because `<` exists there.
+
+## Accented characters: `utf8mb4`
+
+Noticed the `--default-character-set=utf8mb4` in the commands above? It tells the client which encoding the file is in. Without it, the client may fall back to another default and non-ASCII characters arrive garbled in the database (the classic "Ã§Ã£o" instead of "ção").
+
+`utf8mb4` is full UTF-8. MySQL's old `utf8` only stored up to 3 bytes per character and choked on emoji and some symbols, which is why `utf8mb4` is always the recommendation today. If your dump was generated by a recent MySQL or MariaDB, it's almost certainly in that encoding already, so passing the option just makes sure the client reads it the same way.
+
+## In short
+
+If you're keeping just one line, keep this one (in PowerShell):
+
+```powershell
+cmd /c "C:\xampp\mysql\bin\mysql.exe -u root -p --default-character-set=utf8mb4 database_name < file.sql"
+```
+
+In 2018 the only problem was finding where `mysql.exe` lived. Today it's in the same place, but the terminal changed underneath it. With `cmd /c` (or `source`) and `utf8mb4`, the dump goes in whole, with every character where it belongs. Now just wait for the import to finish!
