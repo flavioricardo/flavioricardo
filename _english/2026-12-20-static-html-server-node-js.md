@@ -30,7 +30,7 @@ Go to the project folder in the terminal and pick one of the two.
 npx serve
 ```
 
-The first time, `npx` asks whether it can download the package (answer `y`). Then just open `http://localhost:3000`. Nothing is written to your project, no `package.json`, no `node_modules`.
+The first time, `npx` asks whether it can download the package (answer `y`). Then just open `http://localhost:3000` (if port 3000 is taken it picks another one, so check the address shown in the terminal). Nothing is written to your project, no `package.json`, no `node_modules`.
 
 **If you have Python:**
 
@@ -38,7 +38,7 @@ The first time, `npx` asks whether it can download the package (answer `y`). The
 python -m http.server
 ```
 
-This one ships with Python, so there's nothing to download. The address is `http://localhost:8000`.
+This one ships with Python, so there's nothing to download. The address is `http://localhost:8000`. On Mac and Linux the command is usually `python3` instead of `python`.
 
 In both cases, `Ctrl + C` in the terminal stops the server.
 
@@ -99,9 +99,9 @@ Done. That's it. Seriously. Run `node server.js` and open `http://localhost:8080
 
 Besides `const` instead of `var`, two things changed from the original. The first is the folder: in 2019 I served the whole project root, so `server.js` itself and `node_modules` went along with the page. The second is `"127.0.0.1"`, which keeps the server on your computer only. As a bonus, serve-static ignores files that start with a dot, so a `.env` forgotten in the folder returns a 404.
 
-If Node complains that `require is not defined`, your `package.json` has `"type": "module"`. Rename the file to `server.cjs` and run `node server.cjs`.
+If Node complains that `require is not defined`, your `package.json` has `"type": "module"`. Rename the file to `server.cjs` and run `node server.cjs` (and use that name in the script below too).
 
-As a plus, you can automate it in `package.json`:
+As a plus, you can automate it in `package.json`. `npm init` already created a `scripts` block there, so just put the `server` line inside it:
 
 ```json
 "scripts": {
