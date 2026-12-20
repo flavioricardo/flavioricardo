@@ -32,6 +32,8 @@ npx serve
 
 Na primeira vez o `npx` pergunta se pode baixar o pacote (responda `y`). Depois é só abrir `http://localhost:3000` (se a porta 3000 estiver ocupada ele escolhe outra, então confira o endereço que aparece no terminal). Nada é gravado no seu projeto, nem `package.json`, nem `node_modules`.
 
+Se o **PowerShell** reclamar que "a execução de scripts foi desabilitada neste sistema", use `npx.cmd serve`. É o mesmo programa, só que sem passar pelo script que o Windows bloqueia (vale também pro `npm`, que vira `npm.cmd`).
+
 **Se você tem Python:**
 
 ```bash

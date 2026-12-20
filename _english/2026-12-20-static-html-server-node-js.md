@@ -32,6 +32,8 @@ npx serve
 
 The first time, `npx` asks whether it can download the package (answer `y`). Then just open `http://localhost:3000` (if port 3000 is taken it picks another one, so check the address shown in the terminal). Nothing is written to your project, no `package.json`, no `node_modules`.
 
+If **PowerShell** complains that "running scripts is disabled on this system", use `npx.cmd serve`. It's the same program, just without going through the script Windows blocks (the same goes for `npm`, which becomes `npm.cmd`).
+
 **If you have Python:**
 
 ```bash
