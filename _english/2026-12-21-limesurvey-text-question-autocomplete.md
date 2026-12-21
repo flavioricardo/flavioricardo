@@ -102,12 +102,22 @@ $(document).on('ready pjax:scriptcomplete', function () {
       .map((linha) => (linha[0] || '').trim())
       .filter(Boolean);
 
-    $campo.autocomplete({ source: nomes });
+    const semAcento = (texto) =>
+      texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    $campo.autocomplete({
+      source: (pedido, responder) => {
+        const busca = semAcento(pedido.term);
+        responder(nomes.filter((nome) => semAcento(nome).includes(busca)));
+      },
+    });
   });
 });
 ```
 
 `linha[0]` takes the first column of the CSV. If the name lives in another column in your file, change the number.
+
+Passing `source` as a function is what makes the search ignore accents: `semAcento` (Portuguese for "without accents") strips the accents and lowercases both sides, so "colegio" finds "Colégio". If you pass just the list (`source: nomes`), **jQuery UI** matches case-insensitively, but accents still count.
 
 ## Which one to use
 

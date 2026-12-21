@@ -100,12 +100,22 @@ $(document).on('ready pjax:scriptcomplete', function () {
       .map((linha) => (linha[0] || '').trim())
       .filter(Boolean);
 
-    $campo.autocomplete({ source: nomes });
+    const semAcento = (texto) =>
+      texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    $campo.autocomplete({
+      source: (pedido, responder) => {
+        const busca = semAcento(pedido.term);
+        responder(nomes.filter((nome) => semAcento(nome).includes(busca)));
+      },
+    });
   });
 });
 ```
 
 O `linha[0]` pega a primeira coluna do CSV. Se o seu arquivo tem o nome em outra coluna, troque o número.
+
+O `source` em forma de função é o que faz a busca ignorar acento: o `semAcento` tira os acentos e põe tudo em minúscula dos dois lados, então "colegio" acha "Colégio". Se você passar só a lista (`source: nomes`), o **jQuery UI** compara sem diferenciar maiúscula, mas o acento conta.
 
 ## Qual usar
 
