@@ -114,12 +114,6 @@ products:
     href: "https://www.cardapiozap.app/"
     linkLabel: "visit"
     wire: "menu"
-  - title: "Agenda Fácil"
-    url: "agendafacil.fmeira.dev"
-    soon: true
-    kind: "product · in production"
-    desc: "Scheduling for people who live by the appointment book: a booking page with its own link for the bio, where the client picks service, day and time alone. WhatsApp reminders and an upfront Pix deposit against no-shows."
-    wire: "calendar"
   - title: "Claru"
     url: "flavioricardo.github.io/claru"
     kind: "app · well-being"

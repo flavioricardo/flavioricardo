@@ -246,10 +246,6 @@ section.block { padding: clamp(44px, 8vh, 88px) 0 0; }
 .w-item .price { height: 7px; border-radius: 2px; background: var(--wire2); }
 .w-cta { margin-top: 10px; height: 24px; border-radius: 3px; background: var(--redline); opacity: .85; display: flex; align-items: center; justify-content: center; }
 .w-cta i { display: block; width: 60px; height: 5px; border-radius: 2px; background: var(--redline-ink); opacity: .8; }
-.w-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.w-week .day { height: 8px; border-radius: 2px; background: var(--wire2); margin-bottom: 1px; }
-.w-week .slot { height: 18px; border-radius: 2px; background: var(--wire); }
-.w-week .slot.busy { background: var(--redline); opacity: .85; }
 .w-hero-mini { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
 .w-hero-mini .copy { display: flex; flex-direction: column; gap: 5px; justify-content: center; }
 .w-hero-mini .img { border-radius: 3px; background: var(--wire); min-height: 54px; }
