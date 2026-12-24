@@ -1,6 +1,6 @@
 # STATE — Portfólio (flavioricardo/flavioricardo)
 
-**Última sessão:** 2026-12-21
+**Última sessão:** 2026-12-24
 **No ar:** https://fmeira.dev/ — site completo restaurado (estava temporariamente fora do ar desde 2026-09-10). O domínio, o GitHub Pages e o workflow de deploy continuam ativos; o deploy acontece automaticamente ao mergear esta branch na `main`.
 
 ## Estado atual
@@ -35,7 +35,6 @@ Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll
 ## Pendências
 
 - [ ] **[humano] Decidir quando tirar o Agenda Fácil do SOON** — https://agendafacil.fmeira.dev/. O domínio no card passou a ser `agendafacil.fmeira.dev`, que já serve landing completa (agendamento por link, lembrete no WhatsApp, sinal via Pix contra no-show) com cadastro aberto. O Flávio decidiu em 2026-09-17 manter o card como SOON mesmo assim; quando liberar, é desborrar o domínio e ligar o link. | Bloqueia: 1 dos 6 produtos não pode ser visitado por quem lê o site. | Aberta desde: 2026-07-30 (sessão 1)
-- [ ] **[humano] Linkar no Medium os textos novos** — editar cada post do Medium e pôr no topo um link pro texto novo (repetir a cada post importado): https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-http-basic-access-denied-do-gitlab-no-windows-4b00678cb148 → https://fmeira.dev/blog/2026-12-18-gitlab-http-basic-access-denied-windows/ ; https://medium.com/@flavioricardo/solu%C3%A7%C3%A3o-unable-to-negotiate-diffie-hellman-group-do-git-no-windows-327a5bf989e7 → https://fmeira.dev/blog/2026-12-18-git-unable-to-negotiate-diffie-hellman-windows/ ; https://medium.com/@flavioricardo/importar-sql-via-linha-de-comando-no-windows-com-xampp-b6b926dc5a24 → https://fmeira.dev/blog/2026-12-19-importar-sql-linha-de-comando-xampp-windows/ ; https://medium.com/@flavioricardo/como-criar-um-servidor-est%C3%A1tico-de-html-com-node-js-4e7a7ee0a1fd → https://fmeira.dev/blog/2026-12-20-servidor-estatico-html-node-js/ ; https://medium.com/@flavioricardo/autocomplete-em-perguntas-de-texto-no-limesurvey-de186ccc2cdf → https://fmeira.dev/blog/2026-12-21-autocomplete-perguntas-texto-limesurvey/. | Bloqueia: quem chega pelo Medium lê a versão antiga. | Aberta desde: 2026-12-18
 
 ## Próximos passos (opcionais, não bloqueiam)
 
