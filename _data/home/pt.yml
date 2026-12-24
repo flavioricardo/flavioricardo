@@ -114,12 +114,6 @@ products:
     href: "https://www.cardapiozap.app/"
     linkLabel: "visitar"
     wire: "menu"
-  - title: "Agenda Fácil"
-    url: "agendafacil.fmeira.dev"
-    soon: true
-    kind: "produto · em produção"
-    desc: "Agendamento para quem vive de hora marcada: uma página com link próprio pra botar na bio, onde o cliente escolhe serviço, dia e horário sozinho. Lembrete no WhatsApp e sinal via Pix contra o furo."
-    wire: "calendar"
   - title: "Claru"
     url: "flavioricardo.github.io/claru"
     kind: "app · bem-estar"

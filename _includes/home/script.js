@@ -49,8 +49,8 @@
       .from('.availability', { y: 12, autoAlpha: 0 }, '-=0.3');
   }
 
-  var FRAME_ATOMS = '.w-nav, .w-col, .w-item, .w-rec, .w-main .row, .w-week .day, ' +
-    '.w-week .slot, .w-pdp .gallery, .w-pdp .buy > *, .w-hero-mini > *, .w-cta, ' +
+  var FRAME_ATOMS = '.w-nav, .w-col, .w-item, .w-rec, .w-main .row, ' +
+    '.w-pdp .gallery, .w-pdp .buy > *, .w-hero-mini > *, .w-cta, ' +
     '.w-cards .c, .w-wrow, .w-msg, .w-input, .w-counter, .w-dots, .w-route, .w-stats';
 
   function animateFrames() {

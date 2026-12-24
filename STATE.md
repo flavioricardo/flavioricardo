@@ -7,7 +7,8 @@
 
 Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll, deploy automático a cada push na `main`).
 
-- **Conteúdo:** hero, 4 cases comerciais (iFood Order Manager, Magalu e-commerce, Ascensus 401(k), Conductor AISP + Bricks), 8 soluções sob medida (Movva Mais, Cardápio Zap, Agenda Fácil, Claru, Storyline — ex-Trajeto, agora em storyline.fmeira.dev —, Pelota, e dois clientes: Petree Partners e Seaside LNG), sobre, ferramentas, experiência completa com datas, contato.
+- **Conteúdo:** hero, 4 cases comerciais (iFood Order Manager, Magalu e-commerce, Ascensus 401(k), Conductor AISP + Bricks), 7 soluções sob medida (Movva Mais, Cardápio Zap, Claru, Storyline — ex-Trajeto, agora em storyline.fmeira.dev —, Pelota, e dois clientes: Petree Partners e Seaside LNG), sobre, ferramentas, experiência completa com datas, contato.
+- **Agenda Fácil descontinuado (decisão do Flávio, 2026-12-24):** o agendamento de serviços agora faz parte do Atende Zap. Card e wireframe `calendar` saíram do site; não recolocar.
 - **Home bilíngue, texto todo no HTML:** inglês em `/`, português em `/pt/`. Conteúdo em `_data/home/{en,pt}.yml` (mesmas chaves e ordem nos dois), página em `_layouts/home.html`, CSS/JS/wireframes em `_includes/home/`. Quem já escolheu português (`localStorage.lang`) e abre `/` vai pra `/pt/`. Tema claro/escuro persiste em `localStorage.theme`.
 - **SEO e AEO automáticos:** JSON-LD, `hreflang`, "Continue lendo", `/llms.txt` e imagem de compartilhamento 1200×630 (desenhada no build por `scripts/og_images.py` a partir do título, não versionada) saem sozinhos, inclusive em post novo. Texto revisado depois de publicado: pôr `last_modified_at: AAAA-MM-DD` no front matter do post (mostra "atualizado em" e atualiza sitemap e JSON-LD). Depois do deploy o workflow avisa o IndexNow (a chave é o `.txt` na raiz, pública por natureza). `scripts/check_seo.py` barra o deploy se algo disso quebrar.
 - **Google Search Console:** propriedade de domínio `fmeira.dev`, com `https://fmeira.dev/sitemap.xml` enviado. Post novo entra pelo sitemap, sem pedido manual. A verificação depende do TXT `google-site-verification` no DNS: apagar o registro derruba o acesso.
@@ -30,11 +31,10 @@ Site pessoal publicado no GitHub Pages via `.github/workflows/pages.yml` (Jekyll
 - **Cuidado com colisão de classe nos wireframes.** As classes dos wireframes são genéricas (`.card`, `.hero`, `.item`) e vivem na mesma folha do site. `.w-serv .hero` herdou o `padding` do `.hero` da página e esticou o frame de 130px para 288px; virou `.headline`. Ao criar wireframe novo, conferir se o nome já existe na folha antes de usar.
 - **Trabalho de cliente descreve resultado, não infra do cliente.** O card do Seaside LNG conta o que a seção Ports Of Service resolveu (mapa de 20 portos refeito para mobile, botões acessíveis por teclado, mapa que acompanha a lista). Detalhe de infraestrutura e segurança de cliente não entra no card nem neste repo (público): vive no repo do próprio cliente.
 - **Sem artifact de pré-visualização.** A revisão de qualquer mudança acontece no site publicado (https://fmeira.dev/) depois do merge; o artifact que existiu durante a construção foi descontinuado a pedido do Flávio em 2026-07-30.
-- **NUNCA linkar `agenda-facil.app`.** O domínio antigo saiu das mãos do Flávio e hoje serve o **Omnily**, produto de terceiro, com tela de login na raiz (confirmado no navegador em 2026-09-17). O Agenda Fácil vive em `agendafacil.fmeira.dev`.
 
 ## Pendências
 
-- [ ] **[humano] Decidir quando tirar o Agenda Fácil do SOON** — https://agendafacil.fmeira.dev/. O domínio no card passou a ser `agendafacil.fmeira.dev`, que já serve landing completa (agendamento por link, lembrete no WhatsApp, sinal via Pix contra no-show) com cadastro aberto. O Flávio decidiu em 2026-09-17 manter o card como SOON mesmo assim; quando liberar, é desborrar o domínio e ligar o link. | Bloqueia: 1 dos 6 produtos não pode ser visitado por quem lê o site. | Aberta desde: 2026-07-30 (sessão 1)
+Nenhuma aberta.
 
 ## Próximos passos (opcionais, não bloqueiam)
 
