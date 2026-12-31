@@ -120,6 +120,8 @@ jobs:
           ET.fromstring(feed_en)
           need("/en/blog/" not in feed_pt, "English post in /feed.xml")
           need(site + "/blog/" not in feed_en, "Portuguese post in /en/feed.xml")
+          # The feed carries the ten newest posts, like jekyll-feed does.
+          newest = sorted(set(pairs) - {"/en/blog/"})[-10:]
           for en, pt in pairs.items():
               if not (os.path.exists(page(en)) and os.path.exists(page(pt))):
                   bad.append(f"missing page: {en} or {pt}"); continue
@@ -135,7 +137,7 @@ jobs:
               need('"inLanguage":"en"' in h_en, f"{en}: JSON-LD language")
               need(f'href="{en}"' in list_en and f'href="{en}"' not in list_pt, f"{en}: wrong list")
               need(set(re.findall(r'href="(/blog/[^"]*)"', h_en)) == {pt}, f"{en}: links to a Portuguese page")
-              need(site + en in feed_en, f"{en}: not in feed")
+              if en in newest: need(site + en in feed_en, f"{en}: not in feed")
           need(len(set(pairs.values())) == len(pairs), "two English posts share one pt:")
           for f in glob.glob("_site/blog/**/index.html", recursive=True) + glob.glob("_site/en/**/*.html", recursive=True):
               for href in re.findall(r'href="(/[^"#?]*)', read(f)):
